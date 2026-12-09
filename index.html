@@ -145,6 +145,16 @@ section{padding:120px 0}
 .promo:hover{box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
 .promo-img{position:relative;min-height:420px}
 .promo-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.promo-img{overflow:hidden}
+.ps{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1s ease}
+.ps.on{opacity:1}
+.ps-cap{position:absolute;left:18px;bottom:18px;z-index:2;background:rgba(0,0,0,.62);color:#fff;font-size:.74rem;letter-spacing:.04em;padding:8px 14px;border-radius:100px;backdrop-filter:blur(6px);max-width:calc(100% - 36px)}
+.ps-cap b{font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:.7rem}
+.ps-cap.real b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#E9CF98;margin-right:7px;vertical-align:1px}
+.ps-dots{position:absolute;right:18px;bottom:24px;z-index:2;display:flex;gap:6px}
+.ps-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);transition:.3s}
+.ps-dots i.on{background:#fff;width:20px;border-radius:4px}
+@media(max-width:600px){.ps-dots{display:none}}
 .promo:hover .promo-img img{transform:scale(1.04)}
 .promo-tag{position:absolute;top:18px;left:18px;background:var(--gold);color:#fff;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:100px;font-weight:600}
 .promo-txt{padding:48px;display:flex;flex-direction:column;justify-content:center}
@@ -154,7 +164,7 @@ section{padding:120px 0}
 .promo-txt li{font-size:.8rem;padding:6px 12px;border:1px solid var(--line);border-radius:100px}
 .promo-txt .btn{align-self:flex-start}
 .promo-txt small{font-size:.7rem;color:var(--mute);margin-top:14px}
-@media(max-width:1000px){.promo{grid-template-columns:1fr}.promo-img{min-height:230px}.promo-txt{padding:30px}}
+@media(max-width:1000px){.promo{grid-template-columns:1fr}.promo-img{min-height:320px}.promo-txt{padding:30px}}
 /* Vendidas */
 .sold{display:grid;grid-template-columns:.55fr 1fr;align-items:stretch;background:#fff;border-radius:26px;overflow:hidden;border:1px solid var(--line)}
 .sold-imgs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--gold);min-height:230px}
@@ -332,14 +342,25 @@ nav .brand small{color:transparent!important}
 <section id="obra-nueva" style="padding:90px 0 0">
   <div class="wrap">
     <a href="mendez-nunez.html" class="promo rev">
-      <div class="promo-img"><img src="mn-fachada.jpg" alt="Méndez Núñez Homes, obra nueva en el centro de Jerez"><span class="promo-tag">Nueva promoción</span></div>
+      <div class="promo-img" id="promoCar">
+        <figure class="ps on" data-cap="info"><img src="mn-fachada.jpg" alt="Infografía de Méndez Núñez Homes, obra nueva en el centro de Jerez"></figure>
+        <figure class="ps" data-cap="real"><img src="84e73be7-2225-4575-9aee-5f8a63ff6dce.jpeg" alt="Fotografía real de Méndez Núñez Homes: esquina del edificio" loading="lazy" style="object-position:center 45%"></figure>
+        <figure class="ps" data-cap="real"><img src="70cd2469-335d-41c4-b9d4-9afe090f923b.jpeg" alt="Fotografía real de Méndez Núñez Homes: piscina comunitaria en la cubierta" loading="lazy" style="object-position:center 62%"></figure>
+        <figure class="ps" data-cap="real"><img src="8d43e0c1-e33b-4377-a22a-9501bdbcc503.jpeg" alt="Fotografía real de Méndez Núñez Homes: patio interior y galería" loading="lazy" style="object-position:center 50%"></figure>
+        <figure class="ps" data-cap="real"><img src="a2da59f7-f2a6-4453-ab16-982d7fb4081d.jpeg" alt="Fotografía real de Méndez Núñez Homes: fachada principal y portal" loading="lazy" style="object-position:center 55%"></figure>
+        <figure class="ps" data-cap="real"><img src="54e49e2c-5d34-4f8d-bcc4-afcefdd9da7e.jpeg" alt="Fotografía real de Méndez Núñez Homes: fachada lateral con balcones" loading="lazy" style="object-position:center 50%"></figure>
+        <figure class="ps" data-cap="real"><img src="3c6f22a1-7499-4e89-b724-01af66cc2161.jpeg" alt="Fotografía real de Méndez Núñez Homes: fachada iluminada de noche" loading="lazy" style="object-position:center 55%"></figure>
+        <span class="promo-tag">Nueva promoción</span>
+        <span class="ps-cap" id="psCap"><b>Infografía</b> orientativa, no contractual</span>
+        <span class="ps-dots" id="psDots" aria-hidden="true"></span>
+      </div>
       <div class="promo-txt">
         <div class="eyebrow">Obra nueva · Centro de Jerez</div>
         <h2>Méndez Núñez Homes</h2>
         <p>13 viviendas de dos dormitorios con garaje, trastero y piscina comunitaria en cubierta. Comercialización desde diciembre de 2026 y entregas a partir de enero de 2027.</p>
         <ul><li>2 dormitorios</li><li>Garaje y trastero</li><li>Piscina</li></ul>
         <span class="btn btn-p">Ver la promoción →</span>
-        <small>Infografía orientativa, no contractual</small>
+        <small>La primera imagen es una infografía orientativa, no contractual. Las siguientes son fotografías reales del edificio, tomadas en diciembre de 2026.</small>
       </div>
     </a>
   </div>
@@ -651,6 +672,23 @@ function idx(){var x=tr.scrollLeft,best=0,bd=1e9;cards.forEach(function(c,i){var
 function upd(){var i=idx();[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)});btns[0].disabled=tr.scrollLeft<5;btns[1].disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-5}
 btns.forEach(function(b){b.onclick=function(){var i=Math.max(0,Math.min(cards.length-1,idx()+(+b.dataset.dir)));tr.scrollTo({left:cards[i].offsetLeft-tr.offsetLeft,behavior:'smooth'})}});
 tr.addEventListener('scroll',function(){window.requestAnimationFrame(upd)});window.addEventListener('resize',upd);upd();})();
+</script>
+<script>
+(function(){
+  var car=document.getElementById('promoCar'); if(!car) return;
+  var sl=car.querySelectorAll('.ps'), cap=document.getElementById('psCap'), dots=document.getElementById('psDots'), i=0;
+  sl.forEach(function(_,n){var d=document.createElement('i'); if(!n) d.className='on'; dots.appendChild(d);});
+  var dl=dots.querySelectorAll('i');
+  function show(n){
+    sl[i].classList.remove('on'); dl[i].classList.remove('on');
+    i=n; sl[i].classList.add('on'); dl[i].classList.add('on');
+    if(sl[i].dataset.cap==='real'){cap.className='ps-cap real'; cap.innerHTML='<b>Foto real</b> del edificio · diciembre 2026';}
+    else{cap.className='ps-cap'; cap.innerHTML='<b>Infografía</b> orientativa, no contractual';}
+  }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  sl.forEach(function(s){var im=s.querySelector('img'); im.loading='eager';});
+  setInterval(function(){ if(!document.hidden) show((i+1)%sl.length); }, 4000);
+})();
 </script>
 <script src="asistente.js" defer></script>
 </body>
