@@ -79,7 +79,10 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(247,245,240,.92);
 /* Obra */
 .obra{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 .obra img{border-radius:16px;aspect-ratio:16/10;object-fit:cover;width:100%;cursor:zoom-in}
-.obra.real img{aspect-ratio:3/4}
+.obra.real figure{position:relative;margin:0;border-radius:16px;overflow:hidden}
+.obra.real img{aspect-ratio:3/4;display:block}
+.real-tag{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.6);color:#fff;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:100px;backdrop-filter:blur(6px);pointer-events:none}
+.real-tag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#E9CF98;margin-right:7px;vertical-align:1px}
 .estado{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
 .estado div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
 .estado h3{font-size:1.4rem;margin-bottom:8px;font-weight:400}
@@ -153,7 +156,7 @@ nav .brand small{color:transparent!important}
 @media(max-width:700px){
   .cifras.mc>*{flex-basis:44%!important;border:0!important;padding:26px 0!important}
   .obra.mc>img{flex-basis:86%!important}
-  .obra.real.mc>img{flex-basis:72%!important}
+  .obra.real.mc>figure{flex-basis:72%!important}
   .pasos.mc>.paso{background:#fff;border:1px solid var(--line);border-top:2px solid var(--ink);border-radius:14px;padding:20px!important}
   .tabla-w{margin:0 -20px;padding:0 20px}
 }
@@ -184,6 +187,7 @@ nav .brand small{color:transparent!important}
     <div class="btns rev">
       <a href="#visita" class="btn btn-w">Concertar una visita</a>
       <a href="#viviendas" class="btn btn-o">Ver las viviendas</a>
+      <a href="#obra" class="btn btn-o">Ver fotos reales</a>
     </div>
   </div>
   <div class="disc">Infografía orientativa, no contractual</div>
@@ -255,18 +259,18 @@ nav .brand small{color:transparent!important}
 
 <section id="obra" style="padding-top:0">
   <div class="wrap">
-    <div class="eyebrow rev">Fotografías reales · Diciembre 2026</div>
-    <h2 class="h2 rev">No es un plano: es un edificio que ya se puede visitar</h2>
+    <div class="eyebrow rev">Fotografías reales · No son infografías</div>
+    <h2 class="h2 rev">Así es hoy el edificio: fotos reales, tomadas en diciembre de 2026</h2>
     <div class="obra real mc rev">
-      <img src="84e73be7-2225-4575-9aee-5f8a63ff6dce.jpeg" alt="Fotografía real: esquina del edificio con cielo despejado" loading="lazy">
-      <img src="70cd2469-335d-41c4-b9d4-9afe090f923b.jpeg" alt="Fotografía real: piscina comunitaria en la cubierta con vistas a Jerez" loading="lazy">
-      <img src="8d43e0c1-e33b-4377-a22a-9501bdbcc503.jpeg" alt="Fotografía real: patio interior y galería de acceso a las viviendas" loading="lazy">
-      <img src="a2da59f7-f2a6-4453-ab16-982d7fb4081d.jpeg" alt="Fotografía real: fachada principal y portal" loading="lazy">
-      <img src="54e49e2c-5d34-4f8d-bcc4-afcefdd9da7e.jpeg" alt="Fotografía real: fachada lateral con balcones" loading="lazy">
-      <img src="3c6f22a1-7499-4e89-b724-01af66cc2161.jpeg" alt="Fotografía real: fachada iluminada de noche" loading="lazy">
+      <figure><img src="84e73be7-2225-4575-9aee-5f8a63ff6dce.jpeg" alt="Fotografía real: esquina del edificio con cielo despejado" loading="lazy"><span class="real-tag">Foto real</span></figure>
+      <figure><img src="70cd2469-335d-41c4-b9d4-9afe090f923b.jpeg" alt="Fotografía real: piscina comunitaria en la cubierta con vistas a Jerez" loading="lazy"><span class="real-tag">Foto real</span></figure>
+      <figure><img src="8d43e0c1-e33b-4377-a22a-9501bdbcc503.jpeg" alt="Fotografía real: patio interior y galería de acceso a las viviendas" loading="lazy"><span class="real-tag">Foto real</span></figure>
+      <figure><img src="a2da59f7-f2a6-4453-ab16-982d7fb4081d.jpeg" alt="Fotografía real: fachada principal y portal" loading="lazy"><span class="real-tag">Foto real</span></figure>
+      <figure><img src="54e49e2c-5d34-4f8d-bcc4-afcefdd9da7e.jpeg" alt="Fotografía real: fachada lateral con balcones" loading="lazy"><span class="real-tag">Foto real</span></figure>
+      <figure><img src="3c6f22a1-7499-4e89-b724-01af66cc2161.jpeg" alt="Fotografía real: fachada iluminada de noche" loading="lazy"><span class="real-tag">Foto real</span></figure>
     </div>
     <p class="mc-hint">Desliza para ver más fotos →</p>
-    <p class="note">Fotografías reales del edificio tomadas en diciembre de 2026.</p>
+    <p class="note">Fotografías reales del edificio, sin recreaciones: así se ve hoy en la calle Méndez Núñez. Las demás imágenes de esta página son infografías orientativas.</p>
     <div class="estado mc">
       <div class="rev"><h3>Ya ejecutado</h3><p>Estructura, cubierta, fachada y patio revestidos, solería de gran formato en zonas comunes, barandillas, rejería y carpintería exterior colocada.</p></div>
       <div class="rev"><h3>Lo que queda</h3><p>Remates de pintura, restauración del rosetón, acabados interiores y puesta en marcha de instalaciones. Las entregas comienzan en diciembre de 2026.</p></div>
