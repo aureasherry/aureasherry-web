@@ -49,7 +49,7 @@
     },
     obra: {
       boton: '🏢 Obra nueva',
-      texto: '¡Me encanta que preguntes por ella! 😊 <b>Méndez Núñez Homes</b> es nuestra promoción de obra nueva en pleno centro de Jerez: 13 viviendas de 2 dormitorios con <b>garaje y trastero incluidos</b> y una piscina en la azotea con vistas a los tejados del centro. Las entregas empiezan en diciembre de 2026, así que ya se puede visitar.',
+      texto: '¡Me encanta que preguntes por ella! 😊 <b>Méndez Núñez Homes</b> es nuestra promoción de obra nueva en pleno centro de Jerez: 13 viviendas de 2 dormitorios con <b>garaje y trastero incluidos</b> y una piscina en la azotea con vistas a los tejados del centro. La comercialización empieza en diciembre de 2026 y las entregas, en enero de 2027, así que ya se puede visitar.',
       enlaces: [['Ver la promoción', 'mendez-nunez.html'], ['Comparativa de obra nueva en Jerez', 'antes-de-invertir.html']],
       wa: 'Hola, me interesa Méndez Núñez Homes. ¿Me podéis dar precios y disponibilidad?',
       waTexto: 'Pedir precios y visita'
