@@ -92,20 +92,6 @@
     document.querySelectorAll('header img[src="logo.png"]').forEach(function (i) { gorroEnLogo(i, 0.37, 0.68); });
     gorroEnAsistente();
 
-    // 1. Guirnalda de luces bajo el menú
-    var nav = document.querySelector('nav');
-    var g = document.createElement('div');
-    g.className = 'xm-lights' + (nav ? '' : ' top');
-    g.setAttribute('aria-hidden', 'true');
-    var n = movil ? 14 : 34;
-    for (var k = 0; k < n; k++) {
-      var b = document.createElement('i');
-      b.style.animationDelay = (k * 0.17 % 2.4).toFixed(2) + 's';
-      g.appendChild(b);
-    }
-    if (nav) { if (getComputedStyle(nav).position === 'static') nav.style.position = 'relative'; nav.appendChild(g); }
-    else document.body.appendChild(g);
-
     // 2. Nevada ligera (no en «reducir movimiento»)
     if (!quieto) {
       var arrancar = function () {
