@@ -67,6 +67,9 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(247,245,240,.92);
 .gal figure{position:relative;border-radius:18px;overflow:hidden;cursor:zoom-in}
 .gal figure:first-child{grid-row:span 2}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.gal.rot figure img,.gal.rot figure figcaption{position:absolute;opacity:0;transition:opacity 1s ease,transform .7s;pointer-events:none}
+.gal.rot figure img{inset:0}
+.gal.rot figure .on{opacity:1;pointer-events:auto}
 .gal figure:hover img{transform:scale(1.04)}
 .gal figcaption{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.55);color:#fff;font-size:.75rem;padding:6px 12px;border-radius:100px;backdrop-filter:blur(6px)}
 
@@ -391,6 +394,23 @@ document.querySelectorAll('.rev').forEach(el=>io.observe(el));
   ir(0);
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   setInterval(function(){if(hover||!visible||document.hidden||Date.now()<pausa)return;ir(i+1)},5000);
+})();
+</script>
+<script>
+(function(){
+  var g=document.querySelector('.gal'); if(!g) return;
+  var figs=[].slice.call(g.querySelectorAll('figure')); if(figs.length<2) return;
+  var items=figs.map(function(f){var im=f.querySelector('img'),c=f.querySelector('figcaption');return {src:im.getAttribute('src'),alt:im.alt,cap:c?c.textContent:''}});
+  // cada hueco lleva todas las imágenes apiladas; se muestra la que toque
+  figs.forEach(function(f){f.innerHTML=items.map(function(it){return '<img src="'+it.src+'" alt="'+it.alt.replace(/"/g,'&quot;')+'"><figcaption>'+it.cap+'</figcaption>'}).join('')});
+  g.classList.add('rot');
+  var paso=0, hover=false;
+  function pintar(){figs.forEach(function(f,k){var n=(k+paso)%items.length;[].forEach.call(f.children,function(el,j){el.classList.toggle('on',Math.floor(j/2)===n)})})}
+  pintar();
+  g.addEventListener('click',function(e){if(e.target.tagName==='IMG'&&e.target.classList.contains('on')){var lb=document.getElementById('lb'),li=document.getElementById('lbimg');li.src=e.target.src;li.alt=e.target.alt;lb.classList.add('open')}});
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  g.addEventListener('mouseenter',function(){hover=true});g.addEventListener('mouseleave',function(){hover=false});
+  setInterval(function(){if(hover||document.hidden)return;paso=(paso+1)%items.length;pintar()},5000);
 })();
 </script>
 <script src="asistente.js" defer></script>
