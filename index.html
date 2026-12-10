@@ -43,6 +43,7 @@ nav:not(.solid) .burger{color:#fff}
 /* Hero */
 .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:0 0 70px;color:#fff;overflow:hidden}
 .hero .bgsvg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:700px){.hero .bgsvg{object-position:90% center!important}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.1) 30%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.7) 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero h1{font-size:clamp(2.8rem,7vw,6rem);max-width:900px;margin:16px 0 18px}
@@ -323,7 +324,8 @@ nav .brand small{color:transparent!important}
 
 <!-- HERO -->
 <header class="hero" id="top">
-  <img class="bgsvg" src="portada.jpg" alt="Vista de Jerez de la Frontera" style="object-fit:cover;object-position:65% center">
+  <img class="bgsvg" src="portada-horas/jerez-12.jpg" alt="Vista de Jerez de la Frontera: la Catedral, el campanario y el Alcázar" style="object-fit:cover;object-position:65% center">
+  <script>(function(i){try{var m=location.search.match(/[?&]hora=(\d{1,2}):/),h=m?+m[1]%24:+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'numeric',hourCycle:'h23'}).format(new Date())%24;i.src='portada-horas/jerez-'+(h<10?'0':'')+h+'.jpg'}catch(e){}})(document.currentScript.previousElementSibling)</script>
   <div class="wrap">
     <div class="eyebrow rev">Aurea Sherry · El valor de Jerez, en las mejores manos</div>
     <h1 class="rev">Encuentra el lugar<br>donde <em>quieres vivir</em>.</h1>
@@ -713,7 +715,7 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
 })();
 </script>
 <script src="asistente.js" defer></script>
-<script src="cielo.js?v=20261210c" defer></script>
+<script src="cielo.js?v=20261210d" defer></script>
 <script src="navidad.js?v=20261210b" defer></script>
 </body>
 </html>
