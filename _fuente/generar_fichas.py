@@ -21,10 +21,10 @@ V = [
       perfil="Para quien busca la vivienda más completa de la planta baja: comodidad de acceso y un dormitorio principal de verdad."),
  dict(n=2, planta="Baja", banos=2, extras=[], util="52,60", priv="61,55", tot="73,78", plaza=1,
       rooms=[("Salón-cocina","24,09"),("Dormitorio 1","9,75"),("Dormitorio 2","11,74"),("Baño 1","3,12"),("Baño 2","3,90")],
-      titular="Exterior a C/ Álamos, salón con doble ventana",
-      desc=["Vivienda exterior en planta baja, con fachada a la calle Álamos. Su salón-cocina de 24,09 m² se abre a la calle con doble hueco, lo que llena de luz natural la zona de día.",
+      titular="El piso piloto: exterior a C/ Álamos, con cocina incluida", piloto=True, cocina=True,
+      desc=["Es la vivienda del piso piloto: la que enseñamos amueblada y la única que se entrega con la cocina amueblada y equipada. Vivienda exterior en planta baja, con fachada a la calle Álamos. Su salón-cocina de 24,09 m² se abre a la calle con doble hueco, lo que llena de luz natural la zona de día.",
             "Dos dormitorios de 9,75 y 11,74 m² y dos baños completos completan una distribución equilibrada, sin pasillos innecesarios."],
-      puntos=["Salón-cocina de 24,09 m² con doble hueco a calle","Fachada a C/ Álamos","Dos baños completos","Distribución sin metros perdidos"],
+      puntos=["Cocina amueblada y equipada incluida","Salón-cocina de 24,09 m² con doble hueco a calle","Fachada a C/ Álamos","Dos baños completos"],
       perfil="Una vivienda luminosa y equilibrada, muy adecuada como primera vivienda o para alquiler de larga estancia."),
  dict(n=3, planta="Baja", banos=2, extras=[], util="49,35", priv="59,66", tot="71,51", plaza=13,
       rooms=[("Salón-cocina","22,61"),("Dormitorio 1","9,75"),("Dormitorio 2","9,97"),("Baño 1","3,12"),("Baño 2","3,90")],
@@ -104,8 +104,10 @@ V = [
       puntos=["Balcones a C/ Álamos","Junto al ascensor","Dos baños completos"],
       perfil="Comodidad de acceso en planta alta: muy práctica para el día a día."),
 ]
-for v in V: v.setdefault("precio", None)
+for v in V:
+    v.setdefault("precio", None); v.setdefault("piloto", False); v.setdefault("cocina", False)
 
+RENDERS = [("salon","Salón-cocina"),("dormitorio","Dormitorio principal"),("dormitorio-2","Segundo dormitorio"),("bano","Baño")]
 CERCA = [("Estación de tren y autobuses","de Jerez"),("Colegio Salesianos",""),("Centro de salud",""),("Zona del Minotauro",""),("Comercio de proximidad","y centro histórico")]
 FOTOS = [("84e73be7-2225-4575-9aee-5f8a63ff6dce","Esquina del edificio"),("70cd2469-335d-41c4-b9d4-9afe090f923b","Piscina en la cubierta"),("8d43e0c1-e33b-4377-a22a-9501bdbcc503","Patio interior y galería")]
 
@@ -206,6 +208,14 @@ section{padding:70px 0}
 .pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:30px 0 0;border-top:1px solid var(--line);margin-top:60px}
 .pn a{font-size:.9rem;color:var(--mute)}.pn a:hover{color:var(--gold)}
 .pn a b{color:var(--ink);font-weight:500}
+.rds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.rd{position:relative;margin:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#ddd}
+.rd img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.rd:hover img{transform:scale(1.03)}
+.rd.big{grid-column:1/-1}
+.rd.big img{aspect-ratio:16/9}
+.rd figcaption{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.6);color:#fff;font-size:.72rem;padding:7px 13px;border-radius:100px;backdrop-filter:blur(6px)}
+.rd figcaption b{font-weight:600}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;place-items:center;z-index:100;padding:24px;cursor:zoom-out}
 .lb.open{display:grid}
 .lb img{max-height:90vh;max-width:96vw;background:#fff;border-radius:12px;padding:12px}
@@ -219,7 +229,7 @@ footer{border-top:1px solid var(--line);padding:46px 0 34px;margin-top:70px}
   .as{grid-template-columns:1fr 1fr}
   section{padding:50px 0}
 }
-@media(max-width:600px){.wrap{padding:0 20px}.fotos{grid-template-columns:1fr 1fr}.fotos a:last-child{display:none}.as{grid-template-columns:1fr}.plan figure{padding:12px}}
+@media(max-width:600px){.rds{grid-template-columns:1fr}.rd.big img{aspect-ratio:4/3}.wrap{padding:0 20px}.fotos{grid-template-columns:1fr 1fr}.fotos a:last-child{display:none}.as{grid-template-columns:1fr}.plan figure{padding:12px}}
 """
 
 def wa(n): return "https://wa.me/%s?text=%s" % (WA, urllib.parse.quote(f"Hola, me interesa la vivienda {nn(n)} de Méndez Núñez Homes. ¿Me podéis informar?"))
@@ -228,6 +238,8 @@ def page(v):
     n = v["n"]; prev_ = V[(n-2) % 13]; next_ = V[n % 13]
     tags = [f'<li class="k">Planta {v["planta"].lower()}</li>', '<li>2 dormitorios</li>', f'<li>{v["banos"]} baño{"s" if v["banos"]>1 else ""}</li>']
     tags += [f'<li>{e(x)}</li>' for x in v["extras"]] + ['<li>Garaje + trastero</li>']
+    if v["piloto"]: tags.insert(0, '<li class="k" style="background:var(--gold);border-color:var(--gold)">Piso piloto</li>')
+    if v["cocina"]: tags.append('<li>Cocina incluida</li>')
     rooms = "".join(f'<tr><td>{e(a)}</td><td>{b} m²</td></tr>' for a,b in v["rooms"])
     precio = (f'<div class="val">{e(v["precio"])}</div><p>Precio sin IVA ni gastos. Plaza de garaje y trastero incluidos.</p>' if v["precio"]
               else '<div class="val soon">Próximamente</div><p>Estamos cerrando el cuadro de precios. Escríbenos y te lo enviamos en cuanto esté disponible, antes de publicarlo.</p>')
@@ -235,6 +247,21 @@ def page(v):
     pts = "".join(f"<li>{e(p)}</li>" for p in v["puntos"])
     cerca = "".join(f"<li><b>{e(a)}</b> {e(b)}</li>" for a,b in CERCA)
     fotos = "".join(f'<a href="mendez-nunez.html#obra"><img src="{f}.jpeg" alt="Fotografía real de Méndez Núñez Homes: {e(a).lower()}" loading="lazy"><span>Foto real</span></a>' for f,a in FOTOS)
+    rends = [(k, lbl) for k, lbl in RENDERS if os.path.exists(os.path.join(ROOT, "renders", f"vivienda-{nn(n)}-{k}.jpg"))]
+    galeria = ""
+    if rends:
+        figs = "".join(f'<figure class="rd{" big" if i==0 else ""}"><img src="renders/vivienda-{nn(n)}-{k}.jpg" alt="Infografía de {e(lbl).lower()} amueblado de la vivienda {nn(n)}" loading="lazy"><figcaption><b>{e(lbl)}</b> · infografía con amueblamiento orientativo</figcaption></figure>' for i,(k,lbl) in enumerate(rends))
+        nota = ("Infografías generadas por ordenador, orientativas y no contractuales. El mobiliario, la decoración, la iluminación decorativa y las plantas no están incluidos en la compraventa"
+                + (" (en esta vivienda sí se incluye la cocina amueblada y equipada)." if v["cocina"] else "; se muestran solo para ilustrar la capacidad de cada estancia."))
+        galeria = f"""<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Así podría vivirse</div>
+    <div class="blk"><h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin:10px 0 0">La vivienda {nn(n)}, amueblada</h2></div>
+    <div class="rds">{figs}</div>
+    <p class="note" style="font-size:.75rem;color:var(--mute);margin-top:12px">{nota}</p>
+  </div>
+</section>
+"""
     meta = f'Vivienda {nn(n)} de Méndez Núñez Homes: planta {v["planta"].lower()}, 2 dormitorios, {v["banos"]} baño{"s" if v["banos"]>1 else ""}, {v["util"]} m² útiles, garaje y trastero. Obra nueva en el centro de Jerez. Plano y superficies.'
     return f"""<!DOCTYPE html>
 <html lang="es">
@@ -305,14 +332,14 @@ def page(v):
           <li>Plaza de garaje nº {v["plaza"]} y trastero nº {v["plaza"]} en planta sótano</li>
           <li>Uso del patio interior, el solárium y la piscina comunitaria en cubierta</li>
           <li>Ascensor adaptado desde el sótano hasta la cubierta</li>
-          <li>Cocina no incluida: puede encargarse a medida y sumarse al precio</li>
+          <li>{"Cocina amueblada y equipada incluida" if v["cocina"] else "Cocina no incluida: puede encargarse a medida y sumarse al precio"}</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0">
+{galeria}<section style="padding-top:0">
   <div class="wrap desc">
     <div class="txt">
       <div class="eyebrow">La vivienda</div>
@@ -395,6 +422,7 @@ def page(v):
 <script>
 const lb=document.getElementById('lb'),li=document.getElementById('lbimg');
 document.getElementById('plano').onclick=()=>{{li.src='planos/plano-vivienda-{nn(n)}.jpg';li.alt='Plano de la vivienda {nn(n)}';lb.classList.add('open')}};
+document.querySelectorAll('.rd img').forEach(i=>i.parentNode.onclick=()=>{{li.src=i.src;li.alt=i.alt;lb.classList.add('open')}});
 lb.onclick=()=>lb.classList.remove('open');
 document.addEventListener('keydown',ev=>{{if(ev.key==='Escape')lb.classList.remove('open')}});
 </script>
@@ -403,8 +431,23 @@ document.addEventListener('keydown',ev=>{{if(ev.key==='Escape')lb.classList.remo
 </html>
 """
 
+def tarjeta(v):
+    n = nn(v["n"]); b = v["banos"]
+    pil = '<span class="uc-pil">Piso piloto · cocina incluida</span>' if v["piloto"] else ""
+    precio = e(v["precio"]) if v["precio"] else "Precio próximamente"
+    return (f'<a class="uc" href="vivienda-{n}.html"><div class="uc-top"><span class="uc-n">{n}</span><span class="uc-pl">Planta {v["planta"].lower()}</span></div>'
+            f'<img src="planos/plano-vivienda-{n}.jpg" alt="Plano de la vivienda {n}" loading="lazy">{pil}<div class="uc-t">{e(v["titular"])}</div>'
+            f'<div class="uc-d">2 dorm. · {b} baño{"s" if b>1 else ""} · {v["util"]} m² útiles</div>'
+            f'<div class="uc-f"><span class="uc-p">{precio}</span><span class="uc-go">Ver ficha →</span></div></a>')
+
+def actualizar_cuadricula():
+    p = os.path.join(ROOT, "mendez-nunez.html"); s = open(p, encoding="utf-8").read()
+    a, b = s.index("<!--UC-START-->") + len("<!--UC-START-->"), s.index("<!--UC-END-->")
+    open(p, "w", encoding="utf-8").write(s[:a] + "".join(tarjeta(v) for v in V) + s[b:])
+
 if __name__ == "__main__":
+    actualizar_cuadricula()
     for v in V:
         with open(os.path.join(ROOT, f"vivienda-{nn(v['n'])}.html"), "w", encoding="utf-8") as f:
             f.write(page(v))
-    print("Generadas", len(V), "fichas")
+    print("Generadas", len(V), "fichas y actualizada la cuadrícula de mendez-nunez.html")

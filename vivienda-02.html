@@ -106,6 +106,14 @@ section{padding:70px 0}
 .pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:30px 0 0;border-top:1px solid var(--line);margin-top:60px}
 .pn a{font-size:.9rem;color:var(--mute)}.pn a:hover{color:var(--gold)}
 .pn a b{color:var(--ink);font-weight:500}
+.rds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.rd{position:relative;margin:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#ddd}
+.rd img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.rd:hover img{transform:scale(1.03)}
+.rd.big{grid-column:1/-1}
+.rd.big img{aspect-ratio:16/9}
+.rd figcaption{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.6);color:#fff;font-size:.72rem;padding:7px 13px;border-radius:100px;backdrop-filter:blur(6px)}
+.rd figcaption b{font-weight:600}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;place-items:center;z-index:100;padding:24px;cursor:zoom-out}
 .lb.open{display:grid}
 .lb img{max-height:90vh;max-width:96vw;background:#fff;border-radius:12px;padding:12px}
@@ -119,7 +127,7 @@ footer{border-top:1px solid var(--line);padding:46px 0 34px;margin-top:70px}
   .as{grid-template-columns:1fr 1fr}
   section{padding:50px 0}
 }
-@media(max-width:600px){.wrap{padding:0 20px}.fotos{grid-template-columns:1fr 1fr}.fotos a:last-child{display:none}.as{grid-template-columns:1fr}.plan figure{padding:12px}}
+@media(max-width:600px){.rds{grid-template-columns:1fr}.rd.big img{aspect-ratio:4/3}.wrap{padding:0 20px}.fotos{grid-template-columns:1fr 1fr}.fotos a:last-child{display:none}.as{grid-template-columns:1fr}.plan figure{padding:12px}}
 </style>
 </head>
 <body>
@@ -143,8 +151,8 @@ footer{border-top:1px solid var(--line);padding:46px 0 34px;margin-top:70px}
     <div>
       <div class="eyebrow">Méndez Núñez Homes · Vivienda</div>
       <div class="num">02</div>
-      <h1>Exterior a C/ Álamos, salón con doble ventana</h1>
-      <ul class="tags"><li class="k">Planta baja</li><li>2 dormitorios</li><li>2 baños</li><li>Garaje + trastero</li></ul>
+      <h1>El piso piloto: exterior a C/ Álamos, con cocina incluida</h1>
+      <ul class="tags"><li class="k" style="background:var(--gold);border-color:var(--gold)">Piso piloto</li><li class="k">Planta baja</li><li>2 dormitorios</li><li>2 baños</li><li>Garaje + trastero</li><li>Cocina incluida</li></ul>
     </div>
     <aside class="price">
       <div class="lbl">Precio</div>
@@ -175,7 +183,7 @@ footer{border-top:1px solid var(--line);padding:46px 0 34px;margin-top:70px}
           <li>Plaza de garaje nº 1 y trastero nº 1 en planta sótano</li>
           <li>Uso del patio interior, el solárium y la piscina comunitaria en cubierta</li>
           <li>Ascensor adaptado desde el sótano hasta la cubierta</li>
-          <li>Cocina no incluida: puede encargarse a medida y sumarse al precio</li>
+          <li>Cocina amueblada y equipada incluida</li>
         </ul>
       </div>
     </div>
@@ -183,16 +191,24 @@ footer{border-top:1px solid var(--line);padding:46px 0 34px;margin-top:70px}
 </section>
 
 <section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Así podría vivirse</div>
+    <div class="blk"><h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin:10px 0 0">La vivienda 02, amueblada</h2></div>
+    <div class="rds"><figure class="rd big"><img src="renders/vivienda-02-salon.jpg" alt="Infografía de salón-cocina amueblado de la vivienda 02" loading="lazy"><figcaption><b>Salón-cocina</b> · infografía con amueblamiento orientativo</figcaption></figure><figure class="rd"><img src="renders/vivienda-02-dormitorio.jpg" alt="Infografía de dormitorio principal amueblado de la vivienda 02" loading="lazy"><figcaption><b>Dormitorio principal</b> · infografía con amueblamiento orientativo</figcaption></figure><figure class="rd"><img src="renders/vivienda-02-dormitorio-2.jpg" alt="Infografía de segundo dormitorio amueblado de la vivienda 02" loading="lazy"><figcaption><b>Segundo dormitorio</b> · infografía con amueblamiento orientativo</figcaption></figure><figure class="rd"><img src="renders/vivienda-02-bano.jpg" alt="Infografía de baño amueblado de la vivienda 02" loading="lazy"><figcaption><b>Baño</b> · infografía con amueblamiento orientativo</figcaption></figure></div>
+    <p class="note" style="font-size:.75rem;color:var(--mute);margin-top:12px">Infografías generadas por ordenador, orientativas y no contractuales. El mobiliario, la decoración, la iluminación decorativa y las plantas no están incluidos en la compraventa (en esta vivienda sí se incluye la cocina amueblada y equipada).</p>
+  </div>
+</section>
+<section style="padding-top:0">
   <div class="wrap desc">
     <div class="txt">
       <div class="eyebrow">La vivienda</div>
       <div class="blk"><h2>Cómo es la vivienda 02</h2></div>
-      <p>Vivienda exterior en planta baja, con fachada a la calle Álamos. Su salón-cocina de 24,09 m² se abre a la calle con doble hueco, lo que llena de luz natural la zona de día.</p><p>Dos dormitorios de 9,75 y 11,74 m² y dos baños completos completan una distribución equilibrada, sin pasillos innecesarios.</p>
+      <p>Es la vivienda del piso piloto: la que enseñamos amueblada y la única que se entrega con la cocina amueblada y equipada. Vivienda exterior en planta baja, con fachada a la calle Álamos. Su salón-cocina de 24,09 m² se abre a la calle con doble hueco, lo que llena de luz natural la zona de día.</p><p>Dos dormitorios de 9,75 y 11,74 m² y dos baños completos completan una distribución equilibrada, sin pasillos innecesarios.</p>
       <p class="perfil">Una vivienda luminosa y equilibrada, muy adecuada como primera vivienda o para alquiler de larga estancia.</p>
     </div>
     <div class="pts">
       <h3>Lo más destacado</h3>
-      <ul><li>Salón-cocina de 24,09 m² con doble hueco a calle</li><li>Fachada a C/ Álamos</li><li>Dos baños completos</li><li>Distribución sin metros perdidos</li></ul>
+      <ul><li>Cocina amueblada y equipada incluida</li><li>Salón-cocina de 24,09 m² con doble hueco a calle</li><li>Fachada a C/ Álamos</li><li>Dos baños completos</li></ul>
     </div>
   </div>
 </section>
@@ -265,6 +281,7 @@ footer{border-top:1px solid var(--line);padding:46px 0 34px;margin-top:70px}
 <script>
 const lb=document.getElementById('lb'),li=document.getElementById('lbimg');
 document.getElementById('plano').onclick=()=>{li.src='planos/plano-vivienda-02.jpg';li.alt='Plano de la vivienda 02';lb.classList.add('open')};
+document.querySelectorAll('.rd img').forEach(i=>i.parentNode.onclick=()=>{li.src=i.src;li.alt=i.alt;lb.classList.add('open')});
 lb.onclick=()=>lb.classList.remove('open');
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')lb.classList.remove('open')});
 </script>
