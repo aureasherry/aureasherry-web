@@ -427,6 +427,7 @@ lb.onclick=()=>lb.classList.remove('open');
 document.addEventListener('keydown',ev=>{{if(ev.key==='Escape')lb.classList.remove('open')}});
 </script>
 <script src="asistente.js" defer></script>
+<script src="navidad.js" defer></script>
 </body>
 </html>
 """
