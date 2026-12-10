@@ -107,7 +107,7 @@ V = [
 for v in V:
     v.setdefault("precio", None); v.setdefault("piloto", False); v.setdefault("cocina", False)
 
-RENDERS = [("salon","Salón-cocina"),("dormitorio","Dormitorio principal"),("dormitorio-2","Segundo dormitorio"),("bano","Baño")]
+RENDERS = [("salon","Salón-cocina"),("salon-2","Salón-cocina, otra vista"),("dormitorio","Dormitorio principal"),("dormitorio-2","Segundo dormitorio"),("bano","Baño")]
 CERCA = [("Estación de tren y autobuses","de Jerez"),("Colegio Salesianos",""),("Centro de salud",""),("Zona del Minotauro",""),("Comercio de proximidad","y centro histórico")]
 FOTOS = [("84e73be7-2225-4575-9aee-5f8a63ff6dce","Esquina del edificio"),("70cd2469-335d-41c4-b9d4-9afe090f923b","Piscina en la cubierta"),("8d43e0c1-e33b-4377-a22a-9501bdbcc503","Patio interior y galería")]
 
@@ -208,12 +208,12 @@ section{padding:70px 0}
 .pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:30px 0 0;border-top:1px solid var(--line);margin-top:60px}
 .pn a{font-size:.9rem;color:var(--mute)}.pn a:hover{color:var(--gold)}
 .pn a b{color:var(--ink);font-weight:500}
-.rds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.rds{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
 .rd{position:relative;margin:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#ddd}
-.rd img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.rd img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .6s}
 .rd:hover img{transform:scale(1.03)}
 .rd.big{grid-column:1/-1}
-.rd.big img{aspect-ratio:16/9}
+.rd.big img{aspect-ratio:21/10}
 .rd figcaption{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.6);color:#fff;font-size:.72rem;padding:7px 13px;border-radius:100px;backdrop-filter:blur(6px)}
 .rd figcaption b{font-weight:600}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;place-items:center;z-index:100;padding:24px;cursor:zoom-out}
@@ -229,7 +229,7 @@ footer{border-top:1px solid var(--line);padding:46px 0 34px;margin-top:70px}
   .as{grid-template-columns:1fr 1fr}
   section{padding:50px 0}
 }
-@media(max-width:600px){.rds{grid-template-columns:1fr}.rd.big img{aspect-ratio:4/3}.wrap{padding:0 20px}.fotos{grid-template-columns:1fr 1fr}.fotos a:last-child{display:none}.as{grid-template-columns:1fr}.plan figure{padding:12px}}
+@media(max-width:600px){.rds{grid-template-columns:1fr}.rd.big img{aspect-ratio:3/2}.wrap{padding:0 20px}.fotos{grid-template-columns:1fr 1fr}.fotos a:last-child{display:none}.as{grid-template-columns:1fr}.plan figure{padding:12px}}
 """
 
 def wa(n): return "https://wa.me/%s?text=%s" % (WA, urllib.parse.quote(f"Hola, me interesa la vivienda {nn(n)} de Méndez Núñez Homes. ¿Me podéis informar?"))
@@ -250,7 +250,7 @@ def page(v):
     rends = [(k, lbl) for k, lbl in RENDERS if os.path.exists(os.path.join(ROOT, "renders", f"vivienda-{nn(n)}-{k}.jpg"))]
     galeria = ""
     if rends:
-        figs = "".join(f'<figure class="rd{" big" if i==0 else ""}"><img src="renders/vivienda-{nn(n)}-{k}.jpg" alt="Infografía de {e(lbl).lower()} amueblado de la vivienda {nn(n)}" loading="lazy"><figcaption><b>{e(lbl)}</b> · infografía con amueblamiento orientativo</figcaption></figure>' for i,(k,lbl) in enumerate(rends))
+        figs = "".join(f'<figure class="rd{" big" if i==0 and len(rends)%2 else ""}"><img src="renders/vivienda-{nn(n)}-{k}.jpg" alt="Infografía de {e(lbl).lower()} amueblado de la vivienda {nn(n)}" loading="lazy"><figcaption><b>{e(lbl)}</b> · infografía con amueblamiento orientativo</figcaption></figure>' for i,(k,lbl) in enumerate(rends))
         nota = ("Infografías generadas por ordenador, orientativas y no contractuales. El mobiliario, la decoración, la iluminación decorativa y las plantas no están incluidos en la compraventa"
                 + (" (en esta vivienda sí se incluye la cocina amueblada y equipada)." if v["cocina"] else "; se muestran solo para ilustrar la capacidad de cada estancia."))
         galeria = f"""<section style="padding-top:0">
