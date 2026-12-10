@@ -264,7 +264,7 @@ def page(v):
   </div>
 </section>
 """
-    meta = f'Vivienda {nn(n)} de Méndez Núñez Homes: planta {v["planta"].lower()}, 2 dormitorios, {v["banos"]} baño{"s" if v["banos"]>1 else ""}, {v["util"]} m² útiles, garaje y trastero. Obra nueva en el centro de Jerez. Plano y superficies.'
+    meta = f'Vivienda {nn(n)} de Méndez Núñez Homes, residencial boutique de solo 13 viviendas: planta {v["planta"].lower()}, 2 dormitorios, {v["banos"]} baño{"s" if v["banos"]>1 else ""}, {v["util"]} m² útiles, garaje y trastero. Obra nueva en el centro de Jerez. Plano y superficies.'
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -300,7 +300,7 @@ def page(v):
   <div class="crumbs"><a href="index.html">Inicio</a><span>/</span><a href="index.html#obra-nueva">Obra nueva</a><span>/</span><a href="mendez-nunez.html">Méndez Núñez Homes</a><span>/</span>Vivienda {nn(n)}</div>
   <header class="head">
     <div>
-      <div class="eyebrow">Méndez Núñez Homes · Vivienda</div>
+      <div class="eyebrow">Méndez Núñez Homes · Residencial boutique · Vivienda</div>
       <div class="num">{nn(n)}</div>
       <h1>{e(v["titular"])}</h1>
       <ul class="tags">{"".join(tags)}</ul>
@@ -362,6 +362,7 @@ def page(v):
       <div>
         <div class="eyebrow">Ubicación · C/ Méndez Núñez esquina C/ Álamos</div>
         <h2>En pleno centro de Jerez, y bien conectado con todo</h2>
+        <p><b style="color:#fff;font-weight:500">Un residencial boutique de solo 13 vecinos.</b> Un edificio pequeño, sin la masificación de las grandes promociones: zonas comunes tranquilas y una piscina que se comparte entre muy pocos.</p>
         <p>El edificio ocupa la esquina de la calle Méndez Núñez con la calle Álamos, en un barrio residencial consolidado: manzana cerrada, calles tranquilas y todos los servicios de proximidad ya implantados. Céntrico, pero sin las limitaciones de un edificio dentro del conjunto histórico.</p>
         <p>Es el tipo de ubicación que mejor conserva su valor con los años: lo del día a día se hace a pie y, cuando toca salir, se entra y se sale de Jerez con facilidad por las principales vías de acceso. Ni el aislamiento de la periferia, ni el encierro del casco.</p>
       </div>
