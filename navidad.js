@@ -24,14 +24,6 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.xm-lights{position:absolute;left:0;right:0;bottom:-9px;height:16px;pointer-events:none;z-index:2;display:flex;justify-content:space-around;padding:0 2%}' +
-    '.xm-lights.top{position:fixed;top:0;bottom:auto;z-index:60}' +
-    '.xm-lights::before{content:"";position:absolute;left:0;right:0;top:3px;height:9px;border-bottom:1px solid rgba(120,100,60,.35);border-radius:0 0 50% 50%/0 0 100% 100%}' +
-    '.xm-lights i{position:relative;width:7px;height:10px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:5px;background:#F3D58A;box-shadow:0 0 8px 2px rgba(243,213,138,.75);animation:xm-tw 2.4s ease-in-out infinite}' +
-    '.xm-lights i:nth-child(3n){background:#fff6e0;box-shadow:0 0 8px 2px rgba(255,246,224,.8);animation-delay:.8s}' +
-    '.xm-lights i:nth-child(3n+1){background:#E6B65C;box-shadow:0 0 8px 2px rgba(230,182,92,.7);animation-delay:1.6s}' +
-    '.xm-lights i:nth-child(even){margin-top:8px}' +
-    '@keyframes xm-tw{0%,100%{opacity:1}50%{opacity:.35}}' +
     '#xm-snow{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:45;opacity:0;transition:opacity 2s}#xm-snow.on{opacity:1}' +
     '#xm-card{position:fixed;left:20px;bottom:20px;z-index:9998;max-width:min(340px,calc(100vw - 110px));background:#141414;color:#f1eee7;border-radius:18px;padding:18px 20px 16px;box-shadow:0 20px 50px rgba(0,0,0,.3);font-family:Inter,sans-serif;font-size:.86rem;line-height:1.5;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}' +
     '#xm-card.on{opacity:1;transform:none}' +
@@ -41,12 +33,11 @@
     '#xm-card button:hover{color:#fff}' +
     '#xm-card.mini{left:12px;bottom:16px;padding:10px 34px 10px 14px;border-radius:100px;font-size:.78rem;max-width:calc(100vw - 100px)}' +
     '#xm-card.mini b{display:inline;font-size:1rem;margin:0 6px 0 0}#xm-card.mini button{top:50%;transform:translateY(-50%);right:8px}' +
-    '@media(max-width:480px){.xm-lights i{width:6px;height:8px}}' +
     '.xm-hw{position:relative;display:inline-block;line-height:0}' +
     '.xm-hat{position:absolute;pointer-events:none;z-index:3;transform-origin:30% 85%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}' +
     '.xm-hat svg{display:block;width:100%;height:auto}' +
     '#as-btn .xm-hat{width:44px;left:-4px;top:-22px;transform:rotate(-18deg)}' +
-    '@media(prefers-reduced-motion:reduce){.xm-lights i{animation:none}#xm-card{transition:none}}';
+    '@media(prefers-reduced-motion:reduce){#xm-card{transition:none}}';
   document.head.appendChild(css);
 
   var GORRO = '<svg viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
@@ -153,7 +144,7 @@
   }
   function retirar() {
     apagado = true;
-    ['.xm-lights', '#xm-snow', '#xm-card', '.xm-hat'].forEach(function (sel) {
+    ['#xm-snow', '#xm-card', '.xm-hat'].forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (el) { el.remove(); });
     });
     document.querySelectorAll('.xm-hw').forEach(function (w) { var i = w.querySelector('img'); if (i) w.parentNode.insertBefore(i, w); w.remove(); });
