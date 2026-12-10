@@ -98,6 +98,30 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(247,245,240,.92);
 .tabla-w{overflow-x:auto}
 
 
+
+/* Carrusel de fotos reales */
+.fc-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:64px}
+.fc-head h3{font-size:clamp(1.6rem,3vw,2.3rem);margin-top:10px}
+.fc-nav{display:flex;gap:10px}
+.fc-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem;transition:.2s}
+.fc-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fc{position:relative;margin-top:22px;border-radius:22px;overflow:hidden;background:#1a1a1a;aspect-ratio:16/9;outline:none;touch-action:pan-y}
+.fc:focus-visible{box-shadow:0 0 0 3px var(--gold)}
+.fc-s{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.fc-s.on{opacity:1;pointer-events:auto}
+.fc-bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);max-width:none;object-fit:cover;filter:blur(28px) brightness(.55)}
+.fc-fg{position:relative;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.fc-s figcaption{position:absolute;left:18px;bottom:18px;right:120px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:#fff;font-size:.88rem;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.fc-tag{background:rgba(0,0,0,.62);backdrop-filter:blur(6px);padding:7px 13px;border-radius:100px;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-shadow:none}
+.fc-tag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#E9CF98;margin-right:7px;vertical-align:1px}
+.fc-tag.ob::before{background:#9fb3c8}
+.fc-count{position:absolute;right:18px;bottom:20px;color:#fff;font-size:.8rem;background:rgba(0,0,0,.5);padding:5px 11px;border-radius:100px;font-variant-numeric:tabular-nums}
+.fc-dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.fc-dots button{width:8px;height:8px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0;transition:.25s}
+.fc-dots button.on{background:var(--gold);width:24px;border-radius:5px}
+.fc-dots button.ob{background:#cfd8e0}.fc-dots button.ob.on{background:#7f97ad}
+@media(max-width:700px){.fc{aspect-ratio:4/5}.fc-nav{display:none}.fc-s figcaption{right:18px;bottom:52px;font-size:.8rem}.fc-head{margin-top:44px}}
+
 /* Fichas de vivienda */
 .uc-intro{color:var(--mute);max-width:640px;margin-top:14px}
 .ucs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:34px}
@@ -188,7 +212,7 @@ nav .brand small{color:transparent!important}
     <div class="navr">
       <a class="l" href="#promocion">La promoción</a>
       <a class="l" href="#viviendas">Viviendas</a>
-      <a class="l" href="#obra">Fotos reales</a>
+      <a class="l" href="#fotos">Fotos reales</a>
       <a class="l" href="blog.html">Blog</a>
       <a class="l" href="index.html">Inicio</a>
       <a class="btn btn-p" href="#visita">Pedir visita</a>
@@ -205,7 +229,7 @@ nav .brand small{color:transparent!important}
     <div class="btns rev">
       <a href="#visita" class="btn btn-w">Concertar una visita</a>
       <a href="#viviendas" class="btn btn-o">Ver las viviendas</a>
-      <a href="#obra" class="btn btn-o">Ver fotos reales</a>
+      <a href="#fotos" class="btn btn-o">Ver fotos reales</a>
     </div>
   </div>
   <div class="disc">Infografía orientativa, no contractual</div>
@@ -240,6 +264,13 @@ nav .brand small{color:transparent!important}
         </ul>
       </div>
     </div>
+    <div class="fc-head rev" id="fotos">
+      <div><div class="eyebrow">El edificio, en fotos reales</div><h3>Así es hoy, y así se construyó</h3></div>
+      <div class="fc-nav"><button type="button" class="fc-btn" data-d="-1" aria-label="Foto anterior">←</button><button type="button" class="fc-btn" data-d="1" aria-label="Foto siguiente">→</button></div>
+    </div>
+    <div class="fc rev" id="fc" tabindex="0" aria-roledescription="carrusel" aria-label="Fotografías reales de Méndez Núñez Homes"><figure class="fc-s on" data-k="real"><img class="fc-bg" src="84e73be7-2225-4575-9aee-5f8a63ff6dce.jpeg" alt="" aria-hidden="true"><img class="fc-fg" src="84e73be7-2225-4575-9aee-5f8a63ff6dce.jpeg" alt="Fotografía real: esquina del edificio"><figcaption><span class="fc-tag real">Foto real · diciembre 2026</span>Esquina del edificio</figcaption></figure><figure class="fc-s" data-k="real"><img class="fc-bg" src="70cd2469-335d-41c4-b9d4-9afe090f923b.jpeg" alt="" aria-hidden="true"><img class="fc-fg" src="70cd2469-335d-41c4-b9d4-9afe090f923b.jpeg" alt="Fotografía real: piscina comunitaria en la cubierta, con vistas a jerez"><figcaption><span class="fc-tag real">Foto real · diciembre 2026</span>Piscina comunitaria en la cubierta, con vistas a Jerez</figcaption></figure><figure class="fc-s" data-k="real"><img class="fc-bg" src="8d43e0c1-e33b-4377-a22a-9501bdbcc503.jpeg" alt="" aria-hidden="true" loading="lazy"><img class="fc-fg" src="8d43e0c1-e33b-4377-a22a-9501bdbcc503.jpeg" alt="Fotografía real: patio interior y galería de acceso a las viviendas" loading="lazy"><figcaption><span class="fc-tag real">Foto real · diciembre 2026</span>Patio interior y galería de acceso a las viviendas</figcaption></figure><figure class="fc-s" data-k="real"><img class="fc-bg" src="a2da59f7-f2a6-4453-ab16-982d7fb4081d.jpeg" alt="" aria-hidden="true" loading="lazy"><img class="fc-fg" src="a2da59f7-f2a6-4453-ab16-982d7fb4081d.jpeg" alt="Fotografía real: fachada principal y portal" loading="lazy"><figcaption><span class="fc-tag real">Foto real · diciembre 2026</span>Fachada principal y portal</figcaption></figure><figure class="fc-s" data-k="real"><img class="fc-bg" src="54e49e2c-5d34-4f8d-bcc4-afcefdd9da7e.jpeg" alt="" aria-hidden="true" loading="lazy"><img class="fc-fg" src="54e49e2c-5d34-4f8d-bcc4-afcefdd9da7e.jpeg" alt="Fotografía real: fachada lateral con balcones" loading="lazy"><figcaption><span class="fc-tag real">Foto real · diciembre 2026</span>Fachada lateral con balcones</figcaption></figure><figure class="fc-s" data-k="real"><img class="fc-bg" src="3c6f22a1-7499-4e89-b724-01af66cc2161.jpeg" alt="" aria-hidden="true" loading="lazy"><img class="fc-fg" src="3c6f22a1-7499-4e89-b724-01af66cc2161.jpeg" alt="Fotografía real: fachada iluminada de noche" loading="lazy"><figcaption><span class="fc-tag real">Foto real · diciembre 2026</span>Fachada iluminada de noche</figcaption></figure><figure class="fc-s" data-k="obra"><img class="fc-bg" src="mn-obra-fachada.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fc-fg" src="mn-obra-fachada.jpg" alt="Fotografía de obra: fachada durante la obra" loading="lazy"><figcaption><span class="fc-tag ob">Foto de obra · septiembre 2026</span>Fachada durante la obra</figcaption></figure><figure class="fc-s" data-k="obra"><img class="fc-bg" src="mn-obra-patio.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fc-fg" src="mn-obra-patio.jpg" alt="Fotografía de obra: patio interior durante la obra" loading="lazy"><figcaption><span class="fc-tag ob">Foto de obra · septiembre 2026</span>Patio interior durante la obra</figcaption></figure><figure class="fc-s" data-k="obra"><img class="fc-bg" src="mn-obra-galeria.jpg" alt="" aria-hidden="true" loading="lazy"><img class="fc-fg" src="mn-obra-galeria.jpg" alt="Fotografía de obra: galería-pasarela durante la obra" loading="lazy"><figcaption><span class="fc-tag ob">Foto de obra · septiembre 2026</span>Galería-pasarela durante la obra</figcaption></figure><span class="fc-count" id="fcCount"></span></div>
+    <div class="fc-dots" id="fcDots"></div>
+    <p class="note">Fotografías reales sin recreaciones: el edificio en diciembre de 2026 y durante la obra, en septiembre de 2026. Las infografías de abajo son orientativas.</p>
     <div class="gal rev">
       <figure><img src="mn-solarium.jpg" alt="Solárium con piscina comunitaria en la cubierta"><figcaption>Solárium en cubierta · infografía</figcaption></figure>
       <figure><img src="mn-piscina.jpg" alt="Piscina comunitaria"><figcaption>Piscina comunitaria · infografía</figcaption></figure>
@@ -280,18 +311,9 @@ nav .brand small{color:transparent!important}
 
 <section id="obra" style="padding-top:0">
   <div class="wrap">
-    <div class="eyebrow rev">Fotografías reales · No son infografías</div>
-    <h2 class="h2 rev">Así es hoy el edificio: fotos reales, tomadas en diciembre de 2026</h2>
-    <div class="obra real mc rev">
-      <figure><img src="84e73be7-2225-4575-9aee-5f8a63ff6dce.jpeg" alt="Fotografía real: esquina del edificio con cielo despejado" loading="lazy"><span class="real-tag">Foto real</span></figure>
-      <figure><img src="70cd2469-335d-41c4-b9d4-9afe090f923b.jpeg" alt="Fotografía real: piscina comunitaria en la cubierta con vistas a Jerez" loading="lazy"><span class="real-tag">Foto real</span></figure>
-      <figure><img src="8d43e0c1-e33b-4377-a22a-9501bdbcc503.jpeg" alt="Fotografía real: patio interior y galería de acceso a las viviendas" loading="lazy"><span class="real-tag">Foto real</span></figure>
-      <figure><img src="a2da59f7-f2a6-4453-ab16-982d7fb4081d.jpeg" alt="Fotografía real: fachada principal y portal" loading="lazy"><span class="real-tag">Foto real</span></figure>
-      <figure><img src="54e49e2c-5d34-4f8d-bcc4-afcefdd9da7e.jpeg" alt="Fotografía real: fachada lateral con balcones" loading="lazy"><span class="real-tag">Foto real</span></figure>
-      <figure><img src="3c6f22a1-7499-4e89-b724-01af66cc2161.jpeg" alt="Fotografía real: fachada iluminada de noche" loading="lazy"><span class="real-tag">Foto real</span></figure>
-    </div>
-    <p class="mc-hint">Desliza para ver más fotos →</p>
-    <p class="note">Fotografías reales del edificio, sin recreaciones: así se ve hoy en la calle Méndez Núñez. Las demás imágenes de esta página son infografías orientativas.</p>
+    <div class="eyebrow rev">Estado de la obra · diciembre 2026</div>
+    <h2 class="h2 rev">Lo que ya está hecho y lo que queda</h2>
+    <p class="rev" style="color:var(--mute);margin-top:12px">¿Quieres verlo? <a href="#fotos" style="border-bottom:1px solid var(--line)">Mira las fotos reales del edificio ↑</a> o <a href="#visita" style="border-bottom:1px solid var(--line)">ven a visitarlo</a>.</p>
     <div class="estado mc">
       <div class="rev"><h3>Ya ejecutado</h3><p>Estructura, cubierta, fachada y patio revestidos, solería de gran formato en zonas comunes, barandillas, rejería y carpintería exterior colocada.</p></div>
       <div class="rev"><h3>Lo que queda</h3><p>Remates de pintura, colocación de las letras en fachada, acabados interiores, amueblado del piso piloto y puesta en marcha de instalaciones. Las entregas comienzan en enero de 2027.</p></div>
@@ -360,6 +382,26 @@ document.querySelectorAll('.gal img,.obra img').forEach(i=>i.onclick=()=>{li.src
 lb.onclick=()=>lb.classList.remove('open');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+</script>
+<script>
+(function(){
+  var fc=document.getElementById('fc'); if(!fc) return;
+  var sl=[].slice.call(fc.querySelectorAll('.fc-s')), dots=document.getElementById('fcDots'), cnt=document.getElementById('fcCount'), i=0, pausa=0, hover=false, visible=false;
+  sl.forEach(function(s,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ver foto '+(k+1));if(s.dataset.k==='obra')b.className='ob';b.onclick=function(){ir(k);tocar()};dots.appendChild(b)});
+  function ir(n){sl[i].classList.remove('on');dots.children[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');dots.children[i].classList.add('on');cnt.textContent=(i+1)+' / '+sl.length;
+    [i+1,i+2].forEach(function(k){sl[k%sl.length].querySelectorAll('img').forEach(function(im){im.loading='eager'})});}
+  function tocar(){pausa=Date.now()+12000}
+  document.querySelectorAll('.fc-btn').forEach(function(b){b.onclick=function(){ir(i+(+b.dataset.d));tocar()}});
+  fc.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){ir(i+1);tocar()}if(e.key==='ArrowLeft'){ir(i-1);tocar()}});
+  var x0=null;fc.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;tocar()},{passive:true});
+  fc.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)ir(i+(dx<0?1:-1));x0=null},{passive:true});
+  fc.addEventListener('mouseenter',function(){hover=true});fc.addEventListener('mouseleave',function(){hover=false});
+  fc.addEventListener('click',function(e){if(e.target.classList.contains('fc-fg')){var lb=document.getElementById('lb'),li=document.getElementById('lbimg');li.src=e.target.src;li.alt=e.target.alt;lb.classList.add('open')}});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting},{threshold:.35}).observe(fc)}else visible=true;
+  ir(0);
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(function(){if(hover||!visible||document.hidden||Date.now()<pausa)return;ir(i+1)},5000);
+})();
 </script>
 <script src="asistente.js" defer></script>
 <script src="navidad.js" defer></script>

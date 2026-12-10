@@ -247,7 +247,7 @@ def page(v):
     desc = "".join(f"<p>{e(p)}</p>" for p in v["desc"])
     pts = "".join(f"<li>{e(p)}</li>" for p in v["puntos"])
     cerca = "".join(f"<li><b>{e(a)}</b> {e(b)}</li>" for a,b in CERCA)
-    fotos = "".join(f'<a href="mendez-nunez.html#obra"><img src="{f}.jpeg" alt="Fotografía real de Méndez Núñez Homes: {e(a).lower()}" loading="lazy"><span>Foto real</span></a>' for f,a in FOTOS)
+    fotos = "".join(f'<a href="mendez-nunez.html#fotos"><img src="{f}.jpeg" alt="Fotografía real de Méndez Núñez Homes: {e(a).lower()}" loading="lazy"><span>Foto real</span></a>' for f,a in FOTOS)
     rends = [(k, lbl) for k, lbl in RENDERS if os.path.exists(os.path.join(ROOT, "renders", f"vivienda-{nn(n)}-{k}.jpg"))]
     galeria = ""
     if rends:
@@ -289,7 +289,7 @@ def page(v):
     <div class="navr">
       <a class="l" href="mendez-nunez.html">La promoción</a>
       <a class="l" href="mendez-nunez.html#viviendas">Todas las viviendas</a>
-      <a class="l" href="mendez-nunez.html#obra">Fotos reales</a>
+      <a class="l" href="mendez-nunez.html#fotos">Fotos reales</a>
       <a class="l" href="index.html">Inicio</a>
       <a class="btn btn-p" href="#contacto">Consultar</a>
     </div>
@@ -371,7 +371,7 @@ def page(v):
       </div>
     </div>
     <div class="fotos">{fotos}</div>
-    <p style="font-size:.75rem;color:var(--mute);margin-top:10px">Fotografías reales del edificio, tomadas en diciembre de 2026. <a href="mendez-nunez.html#obra" style="text-decoration:underline">Ver todas</a></p>
+    <p style="font-size:.75rem;color:var(--mute);margin-top:10px">Fotografías reales del edificio, tomadas en diciembre de 2026. <a href="mendez-nunez.html#fotos" style="text-decoration:underline">Ver todas</a></p>
   </div>
 </section>
 
