@@ -1,14 +1,26 @@
 /* Decoración navideña de aureasherry.com
-   Se activa sola del 1 de diciembre al 6 de enero (Reyes). El resto del año no hace nada.
+   Activa del 1 de diciembre a las 00:00 al 6 de enero a las 23:59:59, hora de España peninsular
+   (Europe/Madrid), sea cual sea el huso horario del visitante. Fuera de esas fechas no hace nada.
+   Si alguien tiene la web abierta al llegar la hora de fin, la decoración se retira sola.
    Para probarla fuera de fechas: añade ?navidad a la URL. */
 (function () {
-  var hoy = new Date(), m = hoy.getMonth(), d = hoy.getDate();
+  var ahora = new Date();
+  // Fecha actual en Madrid
+  var m, d, y;
+  try {
+    var partes = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(ahora);
+    partes.forEach(function (p) { if (p.type === 'month') m = +p.value - 1; if (p.type === 'day') d = +p.value; if (p.type === 'year') y = +p.value; });
+  } catch (e) { m = ahora.getMonth(); d = ahora.getDate(); y = ahora.getFullYear(); }
+  var forzado = location.search.indexOf('navidad') >= 0;
   var enFechas = m === 11 || (m === 0 && d <= 6);
-  if (!enFechas && location.search.indexOf('navidad') < 0) return;
+  if (!enFechas && !forzado) return;
+  // Fin: 7 de enero 00:00 en Madrid = 6 de enero 23:00 UTC (en enero Madrid está en UTC+1)
+  var finUTC = Date.UTC(m === 11 ? y + 1 : y, 0, 6, 23, 0, 0);
 
+  var apagado = false;
   var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var movil = window.innerWidth < 700;
-  var anio = m === 11 ? hoy.getFullYear() + 1 : hoy.getFullYear();
+  var anio = m === 11 ? y + 1 : y;
 
   var css = document.createElement('style');
   css.textContent =
@@ -97,6 +109,7 @@
     // 2. Nevada ligera (no en «reducir movimiento»)
     if (!quieto) {
       var arrancar = function () {
+      if (apagado) return;
       var cv = document.createElement('canvas'); cv.id = 'xm-snow'; cv.setAttribute('aria-hidden', 'true');
       document.body.appendChild(cv);
       var ctx = cv.getContext('2d'), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), copos = [];
@@ -109,6 +122,7 @@
         a: .35 + Math.random() * .45
       });
       (function paso() {
+        if (apagado) return;
         if (!document.hidden) {
           ctx.clearRect(0, 0, W, H);
           for (var i = 0; i < copos.length; i++) {
@@ -150,6 +164,19 @@
       setTimeout(function () { card.classList.add('on'); }, 1800);
       setTimeout(cerrar, movil ? 8000 : 16000);
     }
+  }
+  function retirar() {
+    apagado = true;
+    ['.xm-lights', '#xm-snow', '#xm-card', '.xm-hat'].forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el) { el.remove(); });
+    });
+    document.querySelectorAll('.xm-hw').forEach(function (w) { var i = w.querySelector('img'); if (i) w.parentNode.insertBefore(i, w); w.remove(); });
+    css.remove();
+  }
+  if (!forzado) {
+    var falta = finUTC - Date.now();
+    if (falta <= 0) return;
+    if (falta < 2147483647) setTimeout(retirar, falta);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
