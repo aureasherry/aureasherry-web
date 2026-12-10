@@ -30,10 +30,56 @@
     '#xm-card.mini{left:12px;bottom:16px;padding:10px 34px 10px 14px;border-radius:100px;font-size:.78rem;max-width:calc(100vw - 100px)}' +
     '#xm-card.mini b{display:inline;font-size:1rem;margin:0 6px 0 0}#xm-card.mini button{top:50%;transform:translateY(-50%);right:8px}' +
     '@media(max-width:480px){.xm-lights i{width:6px;height:8px}}' +
+    '.xm-hw{position:relative;display:inline-block;line-height:0}' +
+    '.xm-hat{position:absolute;pointer-events:none;z-index:3;transform-origin:30% 85%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}' +
+    '.xm-hat svg{display:block;width:100%;height:auto}' +
+    '#as-btn .xm-hat{width:44px;left:-4px;top:-22px;transform:rotate(-18deg)}' +
     '@media(prefers-reduced-motion:reduce){.xm-lights i{animation:none}#xm-card{transition:none}}';
   document.head.appendChild(css);
 
+  var GORRO = '<svg viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    '<defs><linearGradient id="xmr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D33A3F"/><stop offset="1" stop-color="#8E1B20"/></linearGradient></defs>' +
+    '<path d="M14 74 C20 44 44 16 76 12 C96 10 110 22 108 44 C102 36 94 33 86 36 C76 41 72 56 74 74 Z" fill="url(#xmr)"/>' +
+    '<path d="M44 30 C58 20 72 16 84 17" stroke="#fff" stroke-opacity=".18" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<rect x="4" y="66" width="86" height="22" rx="11" fill="#FBF7F0"/>' +
+    '<rect x="4" y="66" width="86" height="22" rx="11" fill="none" stroke="#e4dccd" stroke-width="2"/>' +
+    '<circle cx="107" cy="50" r="12" fill="#FBF7F0" stroke="#e4dccd" stroke-width="2"/></svg>';
+
+  // Coloca el gorro sobre el vértice de la «A» del monograma.
+  // apex: posición horizontal del vértice (fracción del ancho); alto: fracción de la imagen que ocupa el monograma.
+  function gorroEnLogo(img, apex, alto) {
+    if (!img || img.closest('.xm-hw')) return;
+    var w = document.createElement('span'); w.className = 'xm-hw';
+    img.parentNode.insertBefore(w, img); w.appendChild(img);
+    var h = document.createElement('span'); h.className = 'xm-hat'; h.innerHTML = GORRO; w.appendChild(h);
+    function colocar() {
+      var ih = img.getBoundingClientRect().height || img.offsetHeight, iw = img.getBoundingClientRect().width || img.offsetWidth;
+      if (!ih) return;
+      var mono = ih * alto, hw = mono * 0.72;
+      h.style.width = hw + 'px';
+      h.style.left = (iw * apex - hw * 0.42) + 'px';
+      h.style.top = (-hw * 0.52) + 'px';
+      h.style.transform = 'rotate(-14deg)';
+    }
+    if (img.complete) colocar(); else img.addEventListener('load', colocar);
+    window.addEventListener('resize', colocar);
+  }
+
+  function gorroEnAsistente() {
+    var intentos = 0;
+    (function buscar() {
+      var b = document.getElementById('as-btn');
+      if (b) { if (!b.querySelector('.xm-hat')) { var h = document.createElement('span'); h.className = 'xm-hat'; h.innerHTML = GORRO; b.appendChild(h); } return; }
+      if (++intentos < 40) setTimeout(buscar, 250);
+    })();
+  }
+
   function iniciar() {
+    // 0. Gorros de Papá Noel: logo y asistente
+    document.querySelectorAll('nav .logo img[src*="logo-as"]').forEach(function (i) { gorroEnLogo(i, 0.37, 1); });
+    document.querySelectorAll('header img[src="logo.png"]').forEach(function (i) { gorroEnLogo(i, 0.37, 0.68); });
+    gorroEnAsistente();
+
     // 1. Guirnalda de luces bajo el menú
     var nav = document.querySelector('nav');
     var g = document.createElement('div');
