@@ -208,6 +208,7 @@ section{padding:70px 0}
 .pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:30px 0 0;border-top:1px solid var(--line);margin-top:60px}
 .pn a{font-size:.9rem;color:var(--mute)}.pn a:hover{color:var(--gold)}
 .pn a b{color:var(--ink);font-weight:500}
+.rd-intro{color:var(--mute);max-width:720px;margin-top:12px;font-size:1rem}
 .rds{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
 .rd{position:relative;margin:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#ddd}
 .rd img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .6s}
@@ -251,12 +252,13 @@ def page(v):
     galeria = ""
     if rends:
         figs = "".join(f'<figure class="rd{" big" if i==0 and len(rends)%2 else ""}"><img src="renders/vivienda-{nn(n)}-{k}.jpg" alt="Infografía de {e(lbl).lower()} amueblado de la vivienda {nn(n)}" loading="lazy"><figcaption><b>{e(lbl)}</b> · infografía con amueblamiento orientativo</figcaption></figure>' for i,(k,lbl) in enumerate(rends))
-        nota = ("Infografías generadas por ordenador, orientativas y no contractuales. El mobiliario, la decoración, la iluminación decorativa y las plantas no están incluidos en la compraventa"
+        nota = ("Infografías generadas por ordenador a partir del plano de la vivienda, orientativas y no contractuales. El mobiliario, la decoración, la iluminación decorativa y las plantas no están incluidos en la compraventa"
                 + (" (en esta vivienda sí se incluye la cocina amueblada y equipada)." if v["cocina"] else "; se muestran solo para ilustrar la capacidad de cada estancia."))
         galeria = f"""<section style="padding-top:0">
   <div class="wrap">
     <div class="eyebrow">Así podría vivirse</div>
     <div class="blk"><h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin:10px 0 0">La vivienda {nn(n)}, amueblada</h2></div>
+    <p class="rd-intro">Estas infografías son orientativas: sirven para que veas cómo podrían decorarse y amueblarse los espacios de la vivienda, teniendo en cuenta sus dimensiones reales.</p>
     <div class="rds">{figs}</div>
     <p class="note" style="font-size:.75rem;color:var(--mute);margin-top:12px">{nota}</p>
   </div>
