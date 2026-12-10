@@ -448,8 +448,39 @@ def actualizar_cuadricula():
     a, b = s.index("<!--UC-START-->") + len("<!--UC-START-->"), s.index("<!--UC-END-->")
     open(p, "w", encoding="utf-8").write(s[:a] + "".join(tarjeta(v) for v in V) + s[b:])
 
+REALES = ["84e73be7-2225-4575-9aee-5f8a63ff6dce","70cd2469-335d-41c4-b9d4-9afe090f923b","8d43e0c1-e33b-4377-a22a-9501bdbcc503",
+          "a2da59f7-f2a6-4453-ab16-982d7fb4081d","54e49e2c-5d34-4f8d-bcc4-afcefdd9da7e","3c6f22a1-7499-4e89-b724-01af66cc2161"]
+PLAZAS = [dict(num=14, precio=None)]   # plazas de garaje sueltas que se muestran en «Propiedades seleccionadas»
+
+def actualizar_destacados():
+    """Escribe en index.html los datos de las tarjetas de «Propiedades seleccionadas» (entre /*MN-START*/ y /*MN-END*/)."""
+    import json
+    items = []
+    for v in V:
+        n = nn(v["n"]); sl = []
+        for k, lbl in RENDERS:
+            if os.path.exists(os.path.join(ROOT, "renders", f"vivienda-{n}-{k}.jpg")):
+                sl.append([f"miniaturas/vivienda-{n}-{k}.jpg", "Infografía · " + lbl.split(",")[0].lower(), "c"])
+        sl.append([f"miniaturas/plano-vivienda-{n}.jpg", "Plano de la vivienda", "p"])
+        for r in (REALES[v["n"] % 6], REALES[(v["n"] + 3) % 6]):
+            sl.append([f"miniaturas/{r}.jpg", "Foto real del edificio", "c"])
+        items.append(dict(k="viv", n=n, t=v["titular"], pl=v["planta"], d=2, b=v["banos"], m=v["util"],
+                          pr=v["precio"], href=f"vivienda-{n}.html", sl=sl))
+    for pz in PLAZAS:
+        wa_txt = urllib.parse.quote(f"Hola, me interesa la plaza de garaje nº {pz['num']} de Méndez Núñez Homes. ¿Me podéis informar?")
+        items.append(dict(k="plaza", n=str(pz["num"]), t=f"Plaza de garaje nº {pz['num']}", pl="Sótano", d=0, b=0, m="",
+                          pr=pz["precio"], href=f"https://wa.me/{WA}?text={wa_txt}",
+                          sl=[["miniaturas/plano-sotano-plaza14.jpg", "Plano del sótano · plaza 14", "p"],
+                              [f"miniaturas/{REALES[3]}.jpg", "Foto real del edificio", "c"],
+                              [f"miniaturas/{REALES[0]}.jpg", "Foto real del edificio", "c"],
+                              [f"miniaturas/{REALES[4]}.jpg", "Foto real del edificio", "c"]]))
+    p = os.path.join(ROOT, "index.html"); s = open(p, encoding="utf-8").read()
+    a, b = s.index("/*MN-START*/") + len("/*MN-START*/"), s.index("/*MN-END*/")
+    open(p, "w", encoding="utf-8").write(s[:a] + "const MN=" + json.dumps(items, ensure_ascii=False) + ";" + s[b:])
+
 if __name__ == "__main__":
     actualizar_cuadricula()
+    actualizar_destacados()
     for v in V:
         with open(os.path.join(ROOT, f"vivienda-{nn(v['n'])}.html"), "w", encoding="utf-8") as f:
             f.write(page(v))

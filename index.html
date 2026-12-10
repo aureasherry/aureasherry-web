@@ -92,6 +92,19 @@ section{padding:120px 0}
 .prop .loc{font-size:.86rem;color:var(--mute)}
 .prop .feat{display:flex;gap:18px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.84rem;color:var(--mute)}
 .prop.hide{display:none}
+.prop{display:block;color:inherit}
+.pc{background:#eee}
+.pc-s{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
+.pc-s.on{opacity:1}
+.pc-s img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.prop:hover .pc-s img{transform:scale(1.05)}
+.pc-s.pl{background:#fff}.pc-s.pl img{object-fit:contain;padding:10px}
+.prop:hover .pc-s.pl img{transform:none}
+.pc-s figcaption{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;font-size:.7rem;padding:5px 11px;border-radius:100px;backdrop-filter:blur(6px)}
+.pc-dots{position:absolute;right:12px;bottom:16px;display:flex;gap:4px;z-index:2}
+.pc-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);transition:.3s;box-shadow:0 0 3px rgba(0,0,0,.3)}
+.pc-dots i.on{background:#fff;width:16px;border-radius:3px}
+.prop .price .soon{font-style:italic;color:var(--gold);font-size:1.25rem}
 .empty{display:none;grid-column:1/-1;text-align:center;padding:60px;color:var(--mute);border:1px dashed var(--line);border-radius:18px}
 .more{text-align:center;margin-top:56px}
 
@@ -565,46 +578,40 @@ nav .brand small{color:transparent!important}
 
 
 <script>
-const ZONAS=["Centro histórico","Zona Norte","Zona Sur","El Puerto de Santa María","Sanlúcar de Barrameda"];
-const P=[
- {t:"Chalet con piscina y jardín",z:"Zona Norte",tipo:"Chalet",op:"venta",pr:425000,d:4,b:3,m:260,pal:["#E9C9A0","#B8914A","#F6F3EC"],tags:["Piscina","Jardín","Garaje"]},
- {t:"Ático con terraza junto a la Alameda",z:"Centro histórico",tipo:"Ático",op:"venta",pr:239000,d:3,b:2,m:110,pal:["#B9CCD8","#6E8A9C","#F2EEE6"],tags:["Terraza 30 m²","Ascensor","Reformado"]},
- {t:"Piso reformado y amueblado",z:"Zona Sur",tipo:"Piso",op:"alquiler",pr:750,d:2,b:1,m:80,pal:["#F0D9B5","#4E8BA6","#FFFFFF"],tags:["Amueblado","Aire acondicionado","Cerca del centro"]},
- {t:"Casa de patio en el centro",z:"Centro histórico",tipo:"Casa",op:"venta",pr:315000,d:4,b:3,m:220,pal:["#E6D3B3","#7A9B6B","#F8F2E4"],tags:["Patio andaluz","Azotea","Para reformar"]},
- {t:"Apartamento cerca de la playa",z:"El Puerto de Santa María",tipo:"Piso",op:"alquiler",pr:900,d:2,b:1,m:65,pal:["#F3DDB8","#D8A25E","#FFF8EC"],tags:["Piscina comunitaria","Terraza","Parking"]},
- {t:"Local comercial a pie de calle",z:"Centro histórico",tipo:"Local",op:"alquiler",pr:1100,d:0,b:1,m:120,pal:["#D9D4CB","#8A8172","#F4F1EA"],tags:["Escaparate","Zona comercial","Diáfano"]}
-];
-const fmt=p=>p.op==="venta"?p.pr.toLocaleString("es-ES")+" €":p.pr.toLocaleString("es-ES")+" €<small> /mes</small>";
-
-function house(p,i,w=400,h=300){
-  const [sky,acc,wall]=p.pal, id="g"+i+Math.random().toString(36).slice(2,6);
-  const isLocal=p.tipo==="Local", isTower=p.tipo==="Ático"||p.tipo==="Piso";
-  let b="";
-  if(isLocal){
-    b=`<rect x="40" y="110" width="320" height="170" fill="${wall}"/><rect x="60" y="150" width="200" height="110" fill="#2C3A44" opacity=".85"/><rect x="60" y="150" width="200" height="110" fill="${sky}" opacity=".25"/><rect x="280" y="170" width="60" height="110" fill="${acc}"/><rect x="40" y="110" width="320" height="26" fill="${acc}"/>`;
-  }else if(isTower){
-    b=`<rect x="110" y="40" width="190" height="240" fill="${wall}"/>`;
-    for(let r=0;r<5;r++)for(let c=0;c<3;c++)b+=`<rect x="${128+c*58}" y="${58+r*42}" width="40" height="28" fill="#2C3A44" opacity="${r===0?.9:.7}"/>`;
-    b+=`<rect x="104" y="${p.tipo==="Ático"?40:120}" width="202" height="6" fill="${acc}"/><rect x="300" y="160" width="70" height="120" fill="${wall}" opacity=".8"/>`;
-  }else if(p.tipo==="Casa"){
-    b=`<rect x="80" y="130" width="240" height="150" fill="${wall}"/><path d="M60 135 L200 60 L340 135Z" fill="#A65E3A"/><rect x="175" y="200" width="50" height="80" fill="#6B4A2E"/><rect x="105" y="165" width="45" height="45" fill="#2C3A44" opacity=".8"/><rect x="250" y="165" width="45" height="45" fill="#2C3A44" opacity=".8"/><rect x="95" y="210" width="65" height="10" fill="#6B4A2E"/><rect x="240" y="210" width="65" height="10" fill="#6B4A2E"/>`;
-  }else{
-    b=`<rect x="50" y="120" width="300" height="130" fill="${wall}"/><rect x="40" y="112" width="320" height="12" fill="#E6E0D3"/><rect x="70" y="140" width="150" height="100" fill="#2C3A44" opacity=".85"/><rect x="235" y="140" width="95" height="100" fill="${acc}" opacity=".85"/><rect x="40" y="255" width="320" height="30" rx="2" fill="#5FC3D6"/>`;
-  }
-  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky}"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
-  <rect width="400" height="300" fill="url(#${id})"/><circle cx="330" cy="70" r="26" fill="#fff" opacity=".7"/>
-  <path d="M0 200 L90 150 L170 185 L260 140 L400 190 V300 H0Z" fill="${acc}" opacity=".25"/>${b}<rect y="280" width="400" height="20" fill="#E8E2D6"/></svg>`;
-}
-
+const ZONAS=["Centro de Jerez","Zona Norte","Zona Sur","El Puerto de Santa María","Sanlúcar de Barrameda"];
+/* Propiedades seleccionadas: viviendas de Méndez Núñez Homes y plazas de garaje.
+   Los datos los escribe _fuente/generar_fichas.py: no editar a mano entre las marcas. */
+/*MN-START*/const MN=[{"k": "viv", "n": "01", "t": "Esquina en planta baja, con vestidor", "pl": "Baja", "d": 2, "b": 2, "m": "62,99", "pr": null, "href": "vivienda-01.html", "sl": [["miniaturas/vivienda-01-salon.jpg", "Infografía · salón-cocina", "c"], ["miniaturas/vivienda-01-dormitorio.jpg", "Infografía · dormitorio principal", "c"], ["miniaturas/plano-vivienda-01.jpg", "Plano de la vivienda", "p"], ["miniaturas/70cd2469-335d-41c4-b9d4-9afe090f923b.jpg", "Foto real del edificio", "c"], ["miniaturas/54e49e2c-5d34-4f8d-bcc4-afcefdd9da7e.jpg", "Foto real del edificio", "c"]]}, {"k": "viv", "n": "02", "t": "Exterior a C/ Álamos, salón con doble ventana", "pl": "Baja", "d": 2, "b": 2, "m": "52,60", "pr": null, "href": "vivienda-02.html", "sl": [["miniaturas/vivienda-02-salon.jpg", "Infografía · salón-cocina", "c"], ["miniaturas/vivienda-02-dormitorio.jpg", "Infografía · dormitorio principal", "c"], ["miniaturas/plano-vivienda-02.jpg", "Plano de la vivienda", "p"], ["miniaturas/8d43e0c1-e33b-4377-a22a-9501bdbcc503.jpg", "Foto real del edificio", "c"], ["miniaturas/3c6f22a1-7499-4e89-b724-01af66cc2161.jpg", "Foto real del edificio", "c"]]}, {"k": "viv", "n": "03", "t": "Compacta, con acceso directo desde el patio", "pl": "Baja", "d": 2, "b": 2, "m": "49,35", "pr": null, "href": "vivienda-03.html", "sl": [["miniaturas/vivienda-03-salon.jpg", "Infografía · salón-cocina", "c"], ["miniaturas/vivienda-03-dormitorio.jpg", "Infografía · dormitorio principal", "c"], ["miniaturas/plano-vivienda-03.jpg", "Plano de la vivienda", "p"], ["miniaturas/a2da59f7-f2a6-4453-ab16-982d7fb4081d.jpg", "Foto real del edificio", "c"], ["miniaturas/84e73be7-2225-4575-9aee-5f8a63ff6dce.jpg", "Foto real del edificio", "c"]]}, {"k": "viv", "n": "04", "t": "Recibidor independiente y zonas bien separadas", "pl": "Baja", "d": 2, "b": 1, "m": "55,31", "pr": null, "href": "vivienda-04.html", "sl": [["miniaturas/vivienda-04-salon.jpg", "Infografía · salón-cocina", "c"], ["miniaturas/vivienda-04-dormitorio.jpg", "Infografía · dormitorio principal", "c"], ["miniaturas/plano-vivienda-04.jpg", "Plano de la vivienda", "p"], ["miniaturas/54e49e2c-5d34-4f8d-bcc4-afcefdd9da7e.jpg", "Foto real del edificio", "c"], ["miniaturas/70cd2469-335d-41c4-b9d4-9afe090f923b.jpg", "Foto real del edificio", "c"]]}, {"k": "viv", "n": "05", "t": "El salón más grande de la promoción", "pl": "Baja", "d": 2, "b": 2, "m": "63,62", "pr": null, "href": "vivienda-05.html", "sl": [["miniaturas/vivienda-05-salon.jpg", "Infografía · salón-cocina", "c"], ["miniaturas/vivienda-05-dormitorio.jpg", "Infografía · dormitorio principal", "c"], ["miniaturas/plano-vivienda-05.jpg", "Plano de la vivienda", "p"], ["miniaturas/3c6f22a1-7499-4e89-b724-01af66cc2161.jpg", "Foto real del edificio", "c"], ["miniaturas/8d43e0c1-e33b-4377-a22a-9501bdbcc503.jpg", "Foto real del edificio", "c"]]}, {"k": "viv", "n": "06", "t": "Salón abierto al patio, dos baños", "pl": "Baja", "d": 2, "b": 2, "m": "51,59", "pr": null, "href": "vivienda-06.html", "sl": [["miniaturas/vivienda-06-salon.jpg", "Infografía · salón-cocina", "c"], ["miniaturas/vivienda-06-dormitorio.jpg", "Infografía · dormitorio principal", "c"], ["miniaturas/plano-vivienda-06.jpg", "Plano de la vivienda", "p"], ["miniaturas/84e73be7-2225-4575-9aee-5f8a63ff6dce.jpg", "Foto real del edificio", "c"], ["miniaturas/a2da59f7-f2a6-4453-ab16-982d7fb4081d.jpg", "Foto real del edificio", "c"]]}, {"k": "viv", "n": "07", "t": "Esquina en planta primera, con vestidor y balcones", "pl": "Primera", "d": 2, "b": 2, "m": "62,99", "pr": null, "href": "vivienda-07.html", "sl": [["miniaturas/vivienda-07-salon.jpg", "Infografía · salón-cocina", "c"], ["miniaturas/vivienda-07-dormitorio.jpg", "Infografía · dormitorio principal", "c"], ["miniaturas/plano-vivienda-07.jpg", "Plano de la vivienda", "p"], ["miniaturas/70cd2469-335d-41c4-b9d4-9afe090f923b.jpg", "Foto real del edificio", "c"], ["miniaturas/54e49e2c-5d34-4f8d-bcc4-afcefdd9da7e.jpg", "Foto real del edificio", "c"]]}, {"k": "viv", "n": "08", "t": "Vivienda en L, con salón de 28,90 m²", "pl": "Primera", "d": 2, "b": 2, "m": "58,95", "pr": null, "href": "vivienda-08.html", "sl": [["miniaturas/vivienda-08-salon.jpg", "Infografía · salón-cocina", "c"], ["miniaturas/vivienda-08-salon-2.jpg", "Infografía · salón-cocina", "c"], ["miniaturas/vivienda-08-dormitorio.jpg", "Infografía · dormitorio principal", "c"], ["miniaturas/plano-vivienda-08.jpg", "Plano de la vivienda", "p"], ["miniaturas/8d43e0c1-e33b-4377-a22a-9501bdbcc503.jpg", "Foto real del edificio", "c"], ["miniaturas/3c6f22a1-7499-4e89-b724-01af66cc2161.jpg", "Foto real del edificio", "c"]]}, {"k": "viv", "n": "09", "t": "Balcones a fachada, distribución eficiente", "pl": "Primera", "d": 2, "b": 2, "m": "49,35", "pr": null, "href": "vivienda-09.html", "sl": [["miniaturas/vivienda-09-salon.jpg", "Infografía · salón-cocina", "c"], ["miniaturas/vivienda-09-dormitorio.jpg", "Infografía · dormitorio principal", "c"], ["miniaturas/plano-vivienda-09.jpg", "Plano de la vivienda", "p"], ["miniaturas/a2da59f7-f2a6-4453-ab16-982d7fb4081d.jpg", "Foto real del edificio", "c"], ["miniaturas/84e73be7-2225-4575-9aee-5f8a63ff6dce.jpg", "Foto real del edificio", "c"]]}, {"k": "viv", "n": "10", "t": "Recibidor independiente, en planta primera", "pl": "Primera", "d": 2, "b": 1, "m": "55,31", "pr": null, "href": "vivienda-10.html", "sl": [["miniaturas/vivienda-10-salon.jpg", "Infografía · salón-cocina", "c"], ["miniaturas/vivienda-10-dormitorio.jpg", "Infografía · dormitorio principal", "c"], ["miniaturas/plano-vivienda-10.jpg", "Plano de la vivienda", "p"], ["miniaturas/54e49e2c-5d34-4f8d-bcc4-afcefdd9da7e.jpg", "Foto real del edificio", "c"], ["miniaturas/70cd2469-335d-41c4-b9d4-9afe090f923b.jpg", "Foto real del edificio", "c"]]}, {"k": "viv", "n": "11", "t": "Acceso por la galería, balcones a C/ Álamos", "pl": "Primera", "d": 2, "b": 2, "m": "51,57", "pr": null, "href": "vivienda-11.html", "sl": [["miniaturas/vivienda-11-salon.jpg", "Infografía · salón-cocina", "c"], ["miniaturas/vivienda-11-dormitorio.jpg", "Infografía · dormitorio principal", "c"], ["miniaturas/plano-vivienda-11.jpg", "Plano de la vivienda", "p"], ["miniaturas/3c6f22a1-7499-4e89-b724-01af66cc2161.jpg", "Foto real del edificio", "c"], ["miniaturas/8d43e0c1-e33b-4377-a22a-9501bdbcc503.jpg", "Foto real del edificio", "c"]]}, {"k": "viv", "n": "12", "t": "Cuerpo norte de la planta primera, balcones a C/ Álamos", "pl": "Primera", "d": 2, "b": 2, "m": "51,57", "pr": null, "href": "vivienda-12.html", "sl": [["miniaturas/vivienda-12-salon.jpg", "Infografía · salón-cocina", "c"], ["miniaturas/vivienda-12-dormitorio.jpg", "Infografía · dormitorio principal", "c"], ["miniaturas/plano-vivienda-12.jpg", "Plano de la vivienda", "p"], ["miniaturas/84e73be7-2225-4575-9aee-5f8a63ff6dce.jpg", "Foto real del edificio", "c"], ["miniaturas/a2da59f7-f2a6-4453-ab16-982d7fb4081d.jpg", "Foto real del edificio", "c"]]}, {"k": "viv", "n": "13", "t": "Junto al vestíbulo de planta, balcones a C/ Álamos", "pl": "Primera", "d": 2, "b": 2, "m": "51,57", "pr": null, "href": "vivienda-13.html", "sl": [["miniaturas/vivienda-13-salon.jpg", "Infografía · salón-cocina", "c"], ["miniaturas/vivienda-13-dormitorio.jpg", "Infografía · dormitorio principal", "c"], ["miniaturas/plano-vivienda-13.jpg", "Plano de la vivienda", "p"], ["miniaturas/70cd2469-335d-41c4-b9d4-9afe090f923b.jpg", "Foto real del edificio", "c"], ["miniaturas/54e49e2c-5d34-4f8d-bcc4-afcefdd9da7e.jpg", "Foto real del edificio", "c"]]}, {"k": "plaza", "n": "14", "t": "Plaza de garaje nº 14", "pl": "Sótano", "d": 0, "b": 0, "m": "", "pr": null, "href": "https://wa.me/34690753472?text=Hola%2C%20me%20interesa%20la%20plaza%20de%20garaje%20n%C2%BA%2014%20de%20M%C3%A9ndez%20N%C3%BA%C3%B1ez%20Homes.%20%C2%BFMe%20pod%C3%A9is%20informar%3F", "sl": [["miniaturas/plano-sotano-plaza14.jpg", "Plano del sótano · plaza 14", "p"], ["miniaturas/a2da59f7-f2a6-4453-ab16-982d7fb4081d.jpg", "Foto real del edificio", "c"], ["miniaturas/84e73be7-2225-4575-9aee-5f8a63ff6dce.jpg", "Foto real del edificio", "c"], ["miniaturas/54e49e2c-5d34-4f8d-bcc4-afcefdd9da7e.jpg", "Foto real del edificio", "c"]]}];/*MN-END*/
+const P=MN.map(x=>({op:"venta",z:"Centro de Jerez",tipo:x.k==="plaza"?"Garaje":"Piso",d:x.d}));
 const grid=document.getElementById('props'),empty=document.getElementById('empty');
-P.forEach((p,i)=>{
-  const el=document.createElement('div');el.className='prop rev';Object.assign(el.dataset,{op:p.op,z:p.z,tipo:p.tipo,d:p.d});
-  el.innerHTML=`<div class="ph">${house(p,i)}<span class="badge ${p.op==='alquiler'?'alq':''}">${p.op==='venta'?'En venta':'Alquiler'}</span><button class="fav" aria-label="Guardar">♡</button></div>
-  <div class="price">${fmt(p)}</div><h3>${p.t}</h3><div class="loc">${p.tipo} · ${p.z}</div>
-  <div class="feat">${p.d?`<span>${p.d} dorm.</span>`:""}<span>${p.b} baño${p.b>1?'s':''}</span><span>${p.m} m²</span></div>`;
-  el.querySelector('.fav').onclick=e=>{e.stopPropagation();const f=e.currentTarget;f.classList.toggle('on');f.textContent=f.classList.contains('on')?'♥':'♡'};
-  el.onclick=()=>openP(i);grid.insertBefore(el,empty);
-});
+(function(){
+  // orden aleatorio en cada visita
+  const orden=MN.map((_,i)=>i);for(let i=orden.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[orden[i],orden[j]]=[orden[j],orden[i]]}
+  const cards=[];
+  orden.forEach((idx,pos)=>{const x=MN[idx];
+    const el=document.createElement('a');el.className='prop rev';el.href=x.href;
+    if(x.k==='plaza'){el.target='_blank';el.rel='noopener'}
+    Object.assign(el.dataset,{op:'venta',z:'Centro de Jerez',tipo:x.k==='plaza'?'Garaje':'Piso',d:x.d});
+    const slides=x.sl.map((s,k)=>`<figure class="pc-s${k?'':' on'}${s[2]==='p'?' pl':''}"><img ${k?'data-src':'src'}="${s[0]}" alt="${s[1]}${x.k==='viv'?' · vivienda '+x.n:''}" loading="lazy"><figcaption>${s[1]}</figcaption></figure>`).join('');
+    const dots=x.sl.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('');
+    const precio=x.pr?x.pr:'<span class="soon">Precio próximamente</span>';
+    const feat=x.k==='plaza'?'<span>Venta independiente</span><span>Acceso rodado</span><span>Ascensor</span>':`<span>${x.d} dorm.</span><span>${x.b} baño${x.b>1?'s':''}</span><span>${x.m} m² útiles</span>`;
+    const loc=x.k==='plaza'?'Méndez Núñez Homes · planta sótano':`Vivienda ${x.n} · Méndez Núñez Homes · planta ${x.pl.toLowerCase()}`;
+    el.innerHTML=`<div class="ph pc">${slides}<span class="badge">${x.k==='plaza'?'Garaje':'Obra nueva'}</span><span class="pc-dots">${dots}</span></div>
+    <div class="price">${precio}</div><h3>${x.t}</h3><div class="loc">${loc}</div><div class="feat">${feat}</div>`;
+    grid.insertBefore(el,empty);cards.push({el,pos});
+  });
+  // carrusel de cada tarjeta: solo cuando está a la vista, escalonado y en pausa con el ratón encima
+  const quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cards.forEach(({el,pos})=>{
+    const sl=[...el.querySelectorAll('.pc-s')],dt=[...el.querySelectorAll('.pc-dots i')];let i=0,vis=false,hov=false;
+    const cargar=()=>sl.forEach(f=>{const im=f.querySelector('img');if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute('data-src')}});
+    el.addEventListener('mouseenter',()=>hov=true);el.addEventListener('mouseleave',()=>hov=false);
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)cargar()},{rootMargin:'200px'}).observe(el);
+    if(quieto||sl.length<2)return;
+    setTimeout(()=>setInterval(()=>{if(!vis||hov||document.hidden)return;sl[i].classList.remove('on');dt[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on');dt[i].classList.add('on')},4000),(pos%4)*700+800);
+  });
+})();
 
 function filter(f){
   let n=0;document.querySelectorAll('.prop').forEach(el=>{
