@@ -102,6 +102,7 @@ section{padding:120px 0}
 .pc-s.pl{background:#fff}.pc-s.pl img{object-fit:contain;padding:10px}
 .prop:hover .pc-s.pl img{transform:none}
 .pc-s figcaption{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;font-size:.7rem;padding:5px 11px;border-radius:100px;backdrop-filter:blur(6px)}
+.pc-n{position:absolute;top:14px;right:14px;z-index:2;background:var(--ink);color:#E9CF98;font-family:'Fraunces',serif;font-size:1.05rem;padding:4px 12px;border-radius:100px;letter-spacing:.02em}
 .pc-dots{position:absolute;right:12px;bottom:16px;display:flex;gap:4px;z-index:2}
 .pc-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);transition:.3s;box-shadow:0 0 3px rgba(0,0,0,.3)}
 .pc-dots i.on{background:#fff;width:16px;border-radius:3px}
@@ -598,9 +599,10 @@ const grid=document.getElementById('props'),empty=document.getElementById('empty
     const dots=x.sl.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('');
     const precio=x.pr?x.pr:'<span class="soon">Precio próximamente</span>';
     const feat=x.k==='plaza'?'<span>Venta independiente</span><span>Acceso rodado</span><span>Ascensor</span>':`<span>${x.d} dorm.</span><span>${x.b} baño${x.b>1?'s':''}</span><span>${x.m} m² útiles</span>`;
-    const loc=x.k==='plaza'?'Méndez Núñez Homes · planta sótano':`Vivienda ${x.n} · Méndez Núñez Homes · planta ${x.pl.toLowerCase()}`;
-    el.innerHTML=`<div class="ph pc">${slides}<span class="badge">${x.k==='plaza'?'Garaje':'Obra nueva'}</span><span class="pc-dots">${dots}</span></div>
-    <div class="price">${precio}</div><h3>${x.t}</h3><div class="loc">${loc}</div><div class="feat">${feat}</div>`;
+    const tit=x.k==='plaza'?`Plaza de garaje nº ${x.n} · Méndez Núñez Homes`:`Vivienda ${x.n} · Méndez Núñez Homes`;
+    const sub=x.k==='plaza'?'Planta sótano · sin vivienda asignada':`${x.t} · planta ${x.pl.toLowerCase()}`;
+    el.innerHTML=`<div class="ph pc">${slides}<span class="badge">${x.k==='plaza'?'Garaje':'Obra nueva'}</span><span class="pc-n">Nº ${x.n}</span><span class="pc-dots">${dots}</span></div>
+    <div class="price">${precio}</div><h3>${tit}</h3><div class="loc">${sub}</div><div class="feat">${feat}</div>`;
     grid.insertBefore(el,empty);cards.push({el,pos});
   });
   // carrusel de cada tarjeta: solo cuando está a la vista, escalonado y en pausa con el ratón encima
