@@ -233,6 +233,7 @@ section{padding:120px 0}
 .val h2{font-size:clamp(2rem,4vw,3.2rem);margin:12px 0 18px}
 .val p{color:var(--mute)}
 .vform{background:#fff;border-radius:20px;padding:30px;display:grid;gap:12px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;line-height:1.45;color:var(--mute);text-align:left}.consent input{width:18px!important;height:18px;flex:none;margin-top:2px;accent-color:var(--ink);padding:0!important}.consent a{text-decoration:underline;color:inherit}.legal-nota{font-size:.74rem;line-height:1.5;color:var(--mute);margin:0}
 .vform .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .vform input,.vform select{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-family:inherit;font-size:.92rem;background:var(--bg);outline:none}
 .vform input:focus,.vform select:focus{border-color:var(--ink)}
@@ -526,13 +527,15 @@ nav .brand small{color:transparent!important}
       </div>
       <form class="vform" id="vform">
         <div class="row">
-          <select required><option value="">Tipo de inmueble</option><option>Piso</option><option>Casa / Chalet</option><option>Ático</option><option>Local</option></select>
-          <input type="number" placeholder="m² construidos" required>
+          <select id="vTipo" required aria-label="Tipo de inmueble"><option value="">Tipo de inmueble</option><option>Piso</option><option>Casa / Chalet</option><option>Ático</option><option>Local</option></select>
+          <input id="vM2" type="number" placeholder="m² construidos" required aria-label="Metros cuadrados construidos">
         </div>
-        <input placeholder="Dirección o zona" required>
-        <div class="row"><input placeholder="Nombre" required><input type="tel" placeholder="Teléfono" required></div>
+        <input id="vDir" placeholder="Dirección o zona" required aria-label="Dirección o zona">
+        <div class="row"><input id="vNom" placeholder="Nombre" required aria-label="Nombre" autocomplete="name"><input id="vTel" type="tel" placeholder="Teléfono" required aria-label="Teléfono" autocomplete="tel"></div>
+        <label class="consent"><input type="checkbox" id="vOk" required> <span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+        <p class="legal-nota">Aurea Sherry S.L. usará estos datos solo para preparar tu valoración y contactarte. No los cedemos a terceros. Puedes ejercer tus derechos en info@aureasherry.com.</p>
         <button class="btn btn-p" type="submit">Solicitar valoración gratuita</button>
-        <div class="ok" id="vok">✓ ¡Gracias! Te contactaremos pronto.</div>
+        <div class="ok" id="vok" role="status"></div>
       </form>
     </div>
   </div>
@@ -575,7 +578,7 @@ nav .brand small{color:transparent!important}
       <div><img src="logo.png" alt="Aurea Sherry Inmobiliaria" style="height:150px;width:auto"><p style="font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;color:var(--mute);margin-top:14px">El valor de Jerez, en las mejores manos.</p></div>
       <ul><li><a href="https://www.instagram.com/aureasherrysl/" target="_blank" rel="noopener">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">LinkedIn</a></li><li><a href="https://wa.me/34690753472">WhatsApp</a></li></ul>
     </div>
-    <div class="legal"><span>© 2026 Aurea Sherry S.L.</span><span>Aviso legal · <a href="privacidad.html">Privacidad</a> · Cookies</span></div>
+    <div class="legal"><span>© 2026 Aurea Sherry S.L.</span><span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · Cookies</span></div>
   </div>
 </footer>
 
@@ -663,7 +666,13 @@ ZONAS.forEach((z,i)=>{const n=P.filter(p=>p.z===z).length;const el=document.crea
   zg.appendChild(el)});
 
 /* Formularios */
-document.getElementById('vform').onsubmit=e=>{e.preventDefault();document.getElementById('vok').style.display='block';e.target.reset()};
+document.getElementById('vform').onsubmit=e=>{e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const txt='Hola, quiero solicitar una valoración gratuita.\n\nTipo: '+v('vTipo')+'\nSuperficie: '+v('vM2')+' m² construidos\nDirección o zona: '+v('vDir')+'\nNombre: '+v('vNom')+'\nTeléfono: '+v('vTel')+'\n\nHe aceptado la política de privacidad.';
+  const url='https://wa.me/34690753472?text='+encodeURIComponent(txt);
+  const ok=document.getElementById('vok');ok.style.display='block';
+  ok.innerHTML='✓ Se ha abierto WhatsApp con tu solicitud. <b>Pulsa enviar</b> para que nos llegue. Si no se ha abierto, <a href="'+url+'" target="_blank" rel="noopener" style="text-decoration:underline">toca aquí</a> o llámanos al +34 690 753 472.';
+  window.open(url,'_blank','noopener');e.target.reset()};
 
 /* Nav + reveal */
 const nav=document.getElementById('nav');const onS=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS);onS();

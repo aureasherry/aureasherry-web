@@ -163,6 +163,7 @@ form{background:#fff;border-radius:20px;padding:30px;display:grid;gap:12px}
 form input,form select,form textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-family:inherit;font-size:.92rem;background:var(--bg);outline:none}
 form input:focus,form select:focus,form textarea:focus{border-color:var(--ink)}
 .ok{display:none;color:#2f6b3a;font-size:.9rem}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;line-height:1.45;color:var(--mute);text-align:left}.consent input{width:18px!important;height:18px;flex:none;margin-top:2px;accent-color:var(--ink);padding:0!important}.consent a{text-decoration:underline;color:inherit}.legal-nota{font-size:.74rem;line-height:1.5;color:var(--mute);margin:0}
 
 /* Lightbox */
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:100;padding:30px;cursor:zoom-out}
@@ -344,11 +345,13 @@ nav .brand small{color:transparent!important}
         </div>
       </div>
       <form id="form">
-        <input placeholder="Nombre" required>
-        <input type="tel" placeholder="Teléfono" required>
-        <input type="email" placeholder="Email">
-        <select><option>Me interesa cualquier vivienda</option><option>Planta baja</option><option>Planta primera</option><option>Vivienda con 2 baños</option><option>Plaza de garaje adicional</option></select>
-        <textarea rows="3" placeholder="¿Cuándo te viene bien la visita?"></textarea>
+        <input id="fNom" placeholder="Nombre" required aria-label="Nombre" autocomplete="name">
+        <input id="fTel" type="tel" placeholder="Teléfono" required aria-label="Teléfono" autocomplete="tel">
+        <input id="fMail" type="email" placeholder="Email" aria-label="Email" autocomplete="email">
+        <select id="fInt" aria-label="Qué te interesa"><option>Me interesa cualquier vivienda</option><option>Planta baja</option><option>Planta primera</option><option>Vivienda con 2 baños</option><option>Plaza de garaje adicional</option></select>
+        <textarea id="fCuando" rows="3" placeholder="¿Cuándo te viene bien la visita?" aria-label="Cuándo te viene bien la visita"></textarea>
+        <label class="consent"><input type="checkbox" id="fOk" required> <span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+        <p class="legal-nota">Aurea Sherry S.L. usará estos datos solo para organizar tu visita e informarte sobre Méndez Núñez Homes. No los cedemos a terceros. Puedes ejercer tus derechos en info@aureasherry.com.</p>
         <button class="btn btn-p" type="submit">Solicitar visita</button>
         <div class="ok" id="ok">✓ ¡Gracias! Te llamaremos para concertar la visita.</div>
       </form>
@@ -372,7 +375,13 @@ nav .brand small{color:transparent!important}
 const V=[[1,"Baja",2,2,62.99,75.03,89.94],[2,"Baja",2,2,52.60,61.55,73.78],[3,"Baja",2,2,49.35,59.66,71.51],[4,"Baja",2,1,55.31,68.46,82.06],[5,"Baja",2,2,63.62,73.38,87.96],[6,"Baja",2,2,51.59,60.04,71.97],[7,"Primera",2,2,62.99,75.03,89.94],[8,"Primera",2,2,58.95,71.20,85.35],[9,"Primera",2,2,49.35,59.66,71.51],[10,"Primera",2,1,55.31,68.46,82.06],[11,"Primera",2,2,51.57,62.24,74.61],[12,"Primera",2,2,51.57,59.90,71.80],[13,"Primera",2,2,51.57,60.04,71.97]];
 const f=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2})+' m²';
 document.getElementById('tbody').innerHTML=V.map(v=>`<tr><td><a href="vivienda-${String(v[0]).padStart(2,'0')}.html">${String(v[0]).padStart(2,'0')}</a></td><td>${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td><td class="r">${f(v[4])}</td><td class="r">${f(v[5])}</td><td class="r">${f(v[6])}</td></tr>`).join('');
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.reset()});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const txt='Hola, quiero visitar Méndez Núñez Homes.\n\nNombre: '+v('fNom')+'\nTeléfono: '+v('fTel')+(v('fMail')?'\nEmail: '+v('fMail'):'')+'\nMe interesa: '+v('fInt')+(v('fCuando')?'\nCuándo me viene bien: '+v('fCuando'):'')+'\n\nHe aceptado la política de privacidad.';
+  const url='https://wa.me/34690753472?text='+encodeURIComponent(txt);
+  const ok=document.getElementById('ok');ok.style.display='block';
+  ok.innerHTML='✓ Se ha abierto WhatsApp con tu solicitud. <b>Pulsa enviar</b> para que nos llegue. Si no se ha abierto, <a href="'+url+'" target="_blank" rel="noopener" style="text-decoration:underline">toca aquí</a> o llámanos al +34 690 753 472.';
+  window.open(url,'_blank','noopener');e.target.reset()});
 const lb=document.getElementById('lb'),li=document.getElementById('lbimg');
 document.querySelectorAll('.gal img,.obra img').forEach(i=>i.onclick=()=>{li.src=i.src;li.alt=i.alt;lb.classList.add('open')});
 lb.onclick=()=>lb.classList.remove('open');
