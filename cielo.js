@@ -21,7 +21,7 @@
 
   // capa superior: la imagen de la hora siguiente, que va apareciendo a lo largo de la hora
   var sig = base.cloneNode(false);
-  sig.removeAttribute('id'); sig.alt = ''; sig.setAttribute('aria-hidden', 'true');
+  sig.removeAttribute('id'); sig.alt = base.alt || 'Vista de Jerez de la Frontera'; sig.setAttribute('aria-hidden', 'true');
   sig.style.opacity = 0;
   base.insertAdjacentElement('afterend', sig);
 

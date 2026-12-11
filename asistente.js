@@ -169,9 +169,9 @@
     var root = document.createElement('div'); root.id = 'as-bot';
     root.innerHTML =
       '<div id="as-tip">¡Hola! Soy Aurea 👋 ¿Te echo una mano?</div>' +
-      '<button id="as-btn" aria-label="Hablar con Aurea, la asistente virtual"><img src="logo-as.png" alt=""><span class="dot"></span></button>' +
+      '<button id="as-btn" aria-label="Hablar con Aurea, la asistente virtual"><img src="logo-as.png" alt="Aurea, asistente virtual de Aurea Sherry"><span class="dot"></span></button>' +
       '<div id="as-win" role="dialog" aria-label="Aurea, asistente virtual de Aurea Sherry">' +
-        '<div id="as-head"><img src="logo-as.png" alt=""><div><b>Aurea</b><small><span style="color:#7fd28f">●</span> Asistente virtual de Aurea Sherry</small></div><button id="as-close" aria-label="Cerrar">×</button></div>' +
+        '<div id="as-head"><img src="logo-as.png" alt="Logotipo de Aurea Sherry"><div><b>Aurea</b><small><span style="color:#7fd28f">●</span> Asistente virtual de Aurea Sherry</small></div><button id="as-close" aria-label="Cerrar">×</button></div>' +
         '<div id="as-body"></div>' +
         '<form id="as-form"><input id="as-in" placeholder="Escribe tu pregunta…" autocomplete="off"><button id="as-send" aria-label="Enviar">➤</button></form>' +
         '<div id="as-foot">Aurea es una asistente virtual. Para lo que necesites, el equipo te atiende por WhatsApp.</div>' +
